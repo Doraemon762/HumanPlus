@@ -18,7 +18,7 @@ for lang, filename in zip(('zh', 'en'), sys.argv[1:]):
     folder.mkdir(parents=True, exist_ok=True)
     doc, reader = pdf.PdfDocument(str(source)), PdfReader(source)
     if len(doc) != len(names[lang]):
-        raise SystemExit(f'{lang}: expected {len(names[lang])} V8 pages, got {len(doc)}')
+        raise SystemExit(f'{lang}: expected {len(names[lang])} V9 pages, got {len(doc)}')
     pages = []
     for i, page in enumerate(doc):
         name = f'page-{i+1:02}.webp'
@@ -38,7 +38,7 @@ for lang, filename in zip(('zh', 'en'), sys.argv[1:]):
                 y1, y2 = sorted((ya, yb))
                 links.append(dict(url=url, x=x1/w*100, y=(h-y2)/h*100, w=(x2-x1)/w*100, h=(y2-y1)/h*100))
         pages.append(dict(file=name, title=names[lang][i] if i<len(names[lang]) else f'Page {i+1}', links=links))
-    languages[lang] = dict(title='HumanPlus Product Catalogue', edition='V8', version=version, sourceDir=f'{lang}/{version}', pages=pages)
+    languages[lang] = dict(title='HumanPlus Product Catalogue', edition='V9', version=version, sourceDir=f'{lang}/{version}', pages=pages)
     print(f'{lang}: {len(pages)} pages, version {version}', flush=True)
 if len(languages) != 2:
     raise SystemExit('Supply Chinese PDF and English PDF, in that order')

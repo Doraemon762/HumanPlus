@@ -4,7 +4,7 @@ const manifest=JSON.parse(fs.readFileSync('public/media/catalog/manifest.json','
 assert.deepEqual(Object.keys(manifest.languages).sort(),['en','zh'])
 for(const [lang,edition] of Object.entries(manifest.languages)){
  assert.equal(edition.pages.length,10)
- assert.equal(edition.edition,'V8')
+ assert.equal(edition.edition,'V9')
  assert.equal(edition.pages[6].title,'PULSE Pro')
  assert.ok(edition.pages[8].links.length>=3,`${lang}: preserve dataset hyperlinks`)
  assert.match(edition.pages[1].title,/HumanPlus/)
@@ -20,4 +20,4 @@ for(const [lang,edition] of Object.entries(manifest.languages)){
 }
 assert.notEqual(manifest.languages.zh.version,manifest.languages.en.version)
 assert.deepEqual(manifest.pages,manifest.languages.zh.pages)
-console.log('Verified both 10-page V8 editions, 40 versioned images, Pro page order, and the stable default manifest.')
+console.log('Verified both 10-page V9 editions, 40 versioned images, Pro page order, and the stable default manifest.')

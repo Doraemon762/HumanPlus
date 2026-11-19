@@ -1,29 +1,29 @@
 {
   "title": "HumanPlus Product Catalogue",
-  "edition": "V8",
-  "version": "c4a9e09ec0b5",
-  "sourceDir": "zh/c4a9e09ec0b5",
+  "edition": "V9",
+  "version": "72e47e56b1df",
+  "sourceDir": "zh/72e47e56b1df",
   "pages": [
     {
       "file": "page-01.webp",
       "title": "封面",
       "links": [],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-01.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-01.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-01.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-01.webp"
     },
     {
       "file": "page-02.webp",
       "title": "关于 HumanPlus",
       "links": [],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-02.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-02.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-02.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-02.webp"
     },
     {
       "file": "page-03.webp",
       "title": "四款穿戴",
       "links": [],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-03.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-03.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-03.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-03.webp"
     },
     {
       "file": "page-04.webp",
@@ -37,8 +37,8 @@
           "h": 7.465861971647511
         }
       ],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-04.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-04.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-04.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-04.webp"
     },
     {
       "file": "page-05.webp",
@@ -52,8 +52,8 @@
           "h": 7.465726287910039
         }
       ],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-05.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-05.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-05.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-05.webp"
     },
     {
       "file": "page-06.webp",
@@ -67,8 +67,8 @@
           "h": 7.465726287910039
         }
       ],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-06.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-06.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-06.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-06.webp"
     },
     {
       "file": "page-07.webp",
@@ -82,8 +82,8 @@
           "h": 7.465726287910039
         }
       ],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-07.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-07.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-07.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-07.webp"
     },
     {
       "file": "page-08.webp",
@@ -97,8 +97,8 @@
           "h": 7.465861971647526
         }
       ],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-08.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-08.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-08.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-08.webp"
     },
     {
       "file": "page-09.webp",
@@ -133,44 +133,44 @@
           "h": 0.7191238086967848
         }
       ],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-09.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-09.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-09.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-09.webp"
     },
     {
       "file": "page-10.webp",
       "title": "联系信息",
       "links": [],
-      "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-10.webp",
-      "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-10.webp"
+      "preview": "/media/catalog/72e47e56b1df-read-v2/page-10.webp",
+      "full": "/media/catalog/72e47e56b1df-read-v1/full-page-10.webp"
     }
   ],
   "languages": {
     "zh": {
       "title": "HumanPlus Product Catalogue",
-      "edition": "V8",
-      "version": "c4a9e09ec0b5",
-      "sourceDir": "zh/c4a9e09ec0b5",
+      "edition": "V9",
+      "version": "72e47e56b1df",
+      "sourceDir": "zh/72e47e56b1df",
       "pages": [
         {
           "file": "page-01.webp",
           "title": "封面",
           "links": [],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-01.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-01.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-01.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-01.webp"
         },
         {
           "file": "page-02.webp",
           "title": "关于 HumanPlus",
           "links": [],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-02.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-02.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-02.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-02.webp"
         },
         {
           "file": "page-03.webp",
           "title": "四款穿戴",
           "links": [],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-03.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-03.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-03.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-03.webp"
         },
         {
           "file": "page-04.webp",
@@ -184,8 +184,8 @@
               "h": 7.465861971647511
             }
           ],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-04.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-04.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-04.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-04.webp"
         },
         {
           "file": "page-05.webp",
@@ -199,8 +199,8 @@
               "h": 7.465726287910039
             }
           ],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-05.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-05.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-05.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-05.webp"
         },
         {
           "file": "page-06.webp",
@@ -214,8 +214,8 @@
               "h": 7.465726287910039
             }
           ],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-06.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-06.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-06.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-06.webp"
         },
         {
           "file": "page-07.webp",
@@ -229,8 +229,8 @@
               "h": 7.465726287910039
             }
           ],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-07.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-07.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-07.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-07.webp"
         },
         {
           "file": "page-08.webp",
@@ -244,8 +244,8 @@
               "h": 7.465861971647526
             }
           ],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-08.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-08.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-08.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-08.webp"
         },
         {
           "file": "page-09.webp",
@@ -280,44 +280,44 @@
               "h": 0.7191238086967848
             }
           ],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-09.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-09.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-09.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-09.webp"
         },
         {
           "file": "page-10.webp",
           "title": "联系信息",
           "links": [],
-          "preview": "/media/catalog/c4a9e09ec0b5-read-v2/page-10.webp",
-          "full": "/media/catalog/c4a9e09ec0b5-read-v1/full-page-10.webp"
+          "preview": "/media/catalog/72e47e56b1df-read-v2/page-10.webp",
+          "full": "/media/catalog/72e47e56b1df-read-v1/full-page-10.webp"
         }
       ]
     },
     "en": {
       "title": "HumanPlus Product Catalogue",
-      "edition": "V8",
-      "version": "bbef608e200b",
-      "sourceDir": "en/bbef608e200b",
+      "edition": "V9",
+      "version": "1c9be70a1202",
+      "sourceDir": "en/1c9be70a1202",
       "pages": [
         {
           "file": "page-01.webp",
           "title": "Cover",
           "links": [],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-01.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-01.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-01.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-01.webp"
         },
         {
           "file": "page-02.webp",
           "title": "About HumanPlus",
           "links": [],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-02.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-02.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-02.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-02.webp"
         },
         {
           "file": "page-03.webp",
           "title": "Four wearables",
           "links": [],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-03.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-03.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-03.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-03.webp"
         },
         {
           "file": "page-04.webp",
@@ -331,8 +331,8 @@
               "h": 7.465726287910039
             }
           ],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-04.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-04.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-04.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-04.webp"
         },
         {
           "file": "page-05.webp",
@@ -346,8 +346,8 @@
               "h": 7.465861971647526
             }
           ],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-05.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-05.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-05.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-05.webp"
         },
         {
           "file": "page-06.webp",
@@ -361,8 +361,8 @@
               "h": 7.465861971647526
             }
           ],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-06.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-06.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-06.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-06.webp"
         },
         {
           "file": "page-07.webp",
@@ -376,8 +376,8 @@
               "h": 7.465861971647526
             }
           ],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-07.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-07.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-07.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-07.webp"
         },
         {
           "file": "page-08.webp",
@@ -391,8 +391,8 @@
               "h": 7.465726287910039
             }
           ],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-08.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-08.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-08.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-08.webp"
         },
         {
           "file": "page-09.webp",
@@ -427,15 +427,15 @@
               "h": 0.7191238086967848
             }
           ],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-09.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-09.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-09.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-09.webp"
         },
         {
           "file": "page-10.webp",
           "title": "Contact",
           "links": [],
-          "preview": "/media/catalog/bbef608e200b-read-v2/page-10.webp",
-          "full": "/media/catalog/bbef608e200b-read-v1/full-page-10.webp"
+          "preview": "/media/catalog/1c9be70a1202-read-v2/page-10.webp",
+          "full": "/media/catalog/1c9be70a1202-read-v1/full-page-10.webp"
         }
       ]
     }

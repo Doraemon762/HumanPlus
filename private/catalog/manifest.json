@@ -1,8 +1,8 @@
 {
   "title": "HumanPlus Product Catalogue",
-  "edition": "V8",
-  "version": "c4a9e09ec0b5",
-  "sourceDir": "zh/c4a9e09ec0b5",
+  "edition": "V9",
+  "version": "72e47e56b1df",
+  "sourceDir": "zh/72e47e56b1df",
   "pages": [
     {
       "file": "page-01.webp",
@@ -127,9 +127,9 @@
   "languages": {
     "zh": {
       "title": "HumanPlus Product Catalogue",
-      "edition": "V8",
-      "version": "c4a9e09ec0b5",
-      "sourceDir": "zh/c4a9e09ec0b5",
+      "edition": "V9",
+      "version": "72e47e56b1df",
+      "sourceDir": "zh/72e47e56b1df",
       "pages": [
         {
           "file": "page-01.webp",
@@ -254,9 +254,9 @@
     },
     "en": {
       "title": "HumanPlus Product Catalogue",
-      "edition": "V8",
-      "version": "bbef608e200b",
-      "sourceDir": "en/bbef608e200b",
+      "edition": "V9",
+      "version": "1c9be70a1202",
+      "sourceDir": "en/1c9be70a1202",
       "pages": [
         {
           "file": "page-01.webp",
