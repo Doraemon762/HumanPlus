@@ -136,6 +136,9 @@ export default function Footer() {
           </div>
 
         <div className="mt-12 border-t border-white/20 pt-7">
+          <a href="/downloads/" className="mb-3 inline-block text-sm text-white/80 underline hover:text-white">
+            {translate("Software downloads")} · 软件下载
+          </a>
           <p className="text-xs tracking-wide text-white/48 sm:text-sm">{translate("© 2026 ")}{translate(site.nameEn)}{translate(". All rights reserved.")}</p>
           <a
             href={site.icp.href}
