@@ -137,6 +137,14 @@ export default function Footer() {
 
         <div className="mt-12 border-t border-white/20 pt-7">
           <p className="text-xs tracking-wide text-white/48 sm:text-sm">{translate("© 2026 ")}{translate(site.nameEn)}{translate(". All rights reserved.")}</p>
+          <a
+            href={site.icp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block whitespace-nowrap text-xs leading-relaxed text-white/70 no-underline hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-sm"
+          >
+            {site.icp.number}
+          </a>
         </div>
       </div>
     </footer>

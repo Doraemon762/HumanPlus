@@ -6,6 +6,7 @@
 
 export const site = {
   nameEn: 'HumanPlus',
+  icp: { number: '沪ICP备2026066700号-1', href: 'https://beian.miit.gov.cn/' },
   nameZh: 'HumanPlus',
   logo: 'images/logo/logo-large.png', // relative, no leading slash — portable under base './'
   // ⚠️ Placeholder tagline, NOT final brand copy — pending approval.
