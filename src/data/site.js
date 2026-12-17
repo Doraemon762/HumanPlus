@@ -23,9 +23,9 @@ export const nav = [
     label: 'Hardware',
     href: '/hardware',
     children: [
-      { label: 'Weave', href: '/hardware/weave' },
-      { label: 'Pulse', href: '/hardware/pulse' },
-      { label: 'Glove', href: '/hardware/glove' },
+      { label: 'WEAVE', href: '/hardware/weave' },
+      { label: 'LINK', href: '/hardware/link' },
+      { label: 'GLOVE', href: '/hardware/glove' },
       { label: 'CAP', href: '/hardware/cap' },
     ],
   },

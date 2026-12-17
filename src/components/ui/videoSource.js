@@ -6,6 +6,11 @@ export function mediaProfile() {
  return slow ? 'slow' : window.matchMedia('(max-width:767px)').matches ? 'mobile' : 'desktop'
 }
 export default function videoSource(src) {
- const entry = manifest.videos[mediaKey(src)]
+ const key = mediaKey(src)
+ const entry = manifest.videos[key]
+ // A transient bandwidth estimate otherwise locks the full-screen hero to 540p.
+ if (key === 'videos/home/hero-laundry.mp4' && window.matchMedia('(min-width:768px)').matches && !navigator.connection?.saveData) {
+   return entry?.desktop?.src || src
+ }
  return entry?.[mediaProfile()]?.src || entry?.mobile?.src || src
 }

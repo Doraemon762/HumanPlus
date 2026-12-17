@@ -58,6 +58,7 @@ export default function PulseExploded() {
       schedule()
     }
     const update = () => {
+      if (disposed || !track.current) return
       const box = track.current.getBoundingClientRect()
       const stage = track.current.querySelector('.pulse-exploded-stage')
       const progress = reduced.matches ? .5 : Math.max(0, Math.min(1, (72 - box.top) / Math.max(1, box.height - stage.offsetHeight)))
@@ -99,11 +100,11 @@ export default function PulseExploded() {
       removeEventListener('scroll', update); reduced.removeEventListener('change', update)
     }
   }, [])
-  return <section ref={track} className="pulse-exploded-scroll" aria-label={translate('Inside Pulse: scroll to explore the sensor assembly')}>
+  return <section ref={track} className="pulse-exploded-scroll" aria-label={translate('Inside LINK: scroll to explore the sensor assembly')}>
     <div className="pulse-exploded-stage">
       <div className="pulse-exploded-media">
         <img src={frameUrl(0)} alt="" loading="lazy" decoding="async" />
-        <canvas ref={canvas} role="img" aria-label={translate('Exploded view of the Pulse IMU sensor, controlled by scrolling')} />
+        <canvas ref={canvas} role="img" aria-label={translate('Exploded view of the LINK IMU sensor, controlled by scrolling')} />
       </div>
     </div>
   </section>

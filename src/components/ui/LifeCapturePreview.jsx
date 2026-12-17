@@ -14,6 +14,7 @@ export default function LifeCapturePreview() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     const update = () => {
       frame = 0
+      if (!track.current) return
       const box = track.current.getBoundingClientRect()
       const p = reduced ? 1 : Math.max(0, Math.min(1, (innerHeight - box.top - 100) / (innerHeight * .65)))
       setProgress(p)

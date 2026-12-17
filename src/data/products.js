@@ -11,7 +11,7 @@
  *
  * `layout` drives the home page's "Our Products" module:
  *   featured  → top full-width banner   (Motion-0)
- *   trapezoid → bottom trapezoid pair   (Glove-0 / Vision-0)
+ *   trapezoid → bottom trapezoid pair   (GLOVE-0 / Vision-0)
  *   (no layout) → products page only    (Motion-Strap)
  * Adding a product with no `layout` defaults to standard, so the home
  * module never breaks.
@@ -20,7 +20,7 @@
 export const products = [
   {
     id: 'motion-0',
-    name: 'Weave',
+    name: 'WEAVE',
     subtitle: '11-IMU',
     layout: 'featured',
     href: '/hardware/weave',
@@ -30,10 +30,10 @@ export const products = [
   },
   {
     id: 'motion-strap',
-    name: 'Pulse',
+    name: 'LINK',
     subtitle: '17-IMU',
     layout: null, // placeholder product — no specs / images invented yet
-    href: '/hardware/pulse',
+    href: '/hardware/link',
     description: 'Form-fitting motion capture system for precise, natural movement.\nPowered by advanced algorithms for high-quality motion data.',
     image: null,
   },
@@ -45,6 +45,6 @@ export const featuredProducts = products.filter((p) => p.layout === 'featured')
 export const trapezoidProducts = products.filter((p) => p.layout === 'trapezoid')
 
 export function findProduct(id) {
-  id = ({ weave: 'motion-0', pulse: 'motion-strap' })[id] || id
+  id = ({ weave: 'motion-0', link: 'motion-strap', pulse: 'motion-strap' })[id] || id
   return products.find((p) => p.id === id)
 }

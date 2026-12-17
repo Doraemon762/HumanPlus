@@ -10,6 +10,16 @@
     />
     <title>HumanPlus</title>
     <!-- Fonts are served locally; no render-blocking third-party connection. -->
+    <script>
+      if (location.pathname.replace(/\/$/, '') !== '/catalog' && ['', '#', '#/'].includes(location.hash)) {
+        const poster = document.createElement('link')
+        poster.rel = 'preload'
+        poster.as = 'image'
+        poster.href = './videos/home/hero-laundry-poster.jpg'
+        poster.fetchPriority = 'high'
+        document.head.append(poster)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

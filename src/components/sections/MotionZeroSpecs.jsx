@@ -20,7 +20,7 @@ const SPECS = [
 export default function MotionZeroSpecs() {
   const language = useSiteLanguage()
   return (
-    <section id="m0-specs" className="mzs-section" aria-label={translate("Weave specifications")}>
+    <section id="m0-specs" className="mzs-section" aria-label={translate("WEAVE specifications")}>
       <div className="mzs-inner">
         <h2 className="mzs-title">{translate("Technical specifications")}</h2>
 
@@ -42,7 +42,7 @@ export default function MotionZeroSpecs() {
           <figure className="mzs-visual">
             <OptimizedImage
               src="images/motion-0/weave-garment-set.png"
-              alt={translate("HumanPlus Weave jacket and trousers")}
+              alt={translate("HumanPlus WEAVE jacket and trousers")}
               loading="lazy"
               decoding="async"
             />

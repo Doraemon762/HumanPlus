@@ -57,7 +57,7 @@
   h6 {
     font-family: 'Geist Sans', Inter, system-ui, sans-serif !important;
     font-weight: 500 !important;
-    letter-spacing: -0.03em !important;
+    letter-spacing: var(--product-name-spacing, -0.03em) !important;
   }
 
   :root {
@@ -611,7 +611,8 @@ html:lang(zh-CN) :is(.weave-launch h2, .pulse-hero .pulse-lead, .glove-heading h
   transform:scaleX(0); transform-origin:100% 100%;
   transition:transform .5s cubic-bezier(.215,.61,.355,1);
 }
-:root a:is(:hover,:focus-visible) > .link-underline-text::after {
+:root a:is(:hover,:focus-visible) > .link-underline-text::after,
+:root .site-nav-mobile-panel button:is(:hover,:focus-visible,[aria-expanded="true"]) > .link-underline-text::after {
   transform:scaleX(1); transform-origin:0 0;
 }
 :root .site-nav-dropdown-link > span::after { bottom:0; }

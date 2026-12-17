@@ -1,6 +1,6 @@
 .weave-page { background: #fafafa; color: #202124; padding-top: 72px; }
 .weave-screen { width: 100%; min-height: calc(100svh - 72px); padding: 48px 8vw; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7vw; scroll-margin-top: 72px; overflow: hidden; }
-.weave-screen h1 { font-size: clamp(66px, 8vw, 130px); line-height: 1; letter-spacing: -.06em; font-weight: 650; margin: 0 0 24px; }
+.weave-screen h1 { font-size: clamp(66px, 8vw, 130px); line-height: 1; --product-name-spacing: -.008em; font-weight: 650; margin: 0 0 24px; }
 .weave-screen h2 { font-size: clamp(32px, 4vw, 64px); line-height: 1.12; letter-spacing: -.045em; font-weight: 600; margin: 0; }
 .weave-screen p { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.75; max-width: 500px; margin: 24px 0 0; color: #76797e; }
 .weave-screen a { display: inline-block; margin-top: 30px; padding: 13px 24px; border-radius: 99px; background: #202124; color: #fff; font-size: 14px; }

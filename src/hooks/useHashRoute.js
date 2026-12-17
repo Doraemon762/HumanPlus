@@ -16,7 +16,7 @@ export function normalizeHash(hash) {
   const raw = String(hash || '').replace(/^#/, '').split('#')[0]
   if (!raw || raw === '/') return '/'
   const path = '/' + raw.replace(/^\/+/, '').replace(/\/+$/, '')
-  return ({ '/hardware/motion-0': '/hardware/weave', '/hardware/motion-strap': '/hardware/pulse', '/products/motion-0': '/hardware/weave', '/products/motion-strap': '/hardware/pulse', '/application': '/hardware' })[path] || path
+  return ({ '/hardware/pulse': '/hardware/link', '/products/pulse': '/hardware/link', '/hardware/motion-0': '/hardware/weave', '/hardware/motion-strap': '/hardware/link', '/products/motion-0': '/hardware/weave', '/products/motion-strap': '/hardware/link', '/application': '/hardware' })[path] || path
 }
 
 /* Route path → real href. Keeps a single place that knows about '#'. */

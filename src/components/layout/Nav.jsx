@@ -203,8 +203,8 @@ export default function Nav({ path }) {
           onClick={() => setSiteLanguage(language === 'en' ? 'zh' : 'en')}
           aria-label={language === 'en' ? '切换为中文' : 'Switch to English'}
         >
-          <span className="site-language-thumb" aria-hidden="true" style={{ transform: language === 'en' ? 'translateX(30px)' : 'translateX(0)' }} />
-          {[['zh', '中'], ['en', 'En']].map(([value, label]) => (
+          <span className="site-language-thumb" aria-hidden="true" data-language={language} />
+          {[['zh', '中'], ['en', 'EN']].map(([value, label]) => (
             <span
               key={value}
               className={`site-language-label ${language === value ? 'is-current' : ''}`}
@@ -248,8 +248,12 @@ export default function Nav({ path }) {
                     onClick={() => setMobileSub(mobileSub === item.label ? null : item.label)}
                     className={`flex ${item.href === '/hardware' ? 'h-11 w-11 justify-center' : 'w-full justify-between py-3'} items-center text-sm ${isItemActive(path, item) ? 'text-brand' : 'text-ink/70 hover:text-brand'}`}
                   >
-                    {translate(item.href !== '/hardware' && item.label)}
-                    <Chevron open={mobileSub === item.label} />
+                    {item.href !== '/hardware' && (
+                      <span className="link-underline-text">{translate(item.label)}</span>
+                    )}
+                    <span className="flex w-11 shrink-0 justify-center">
+                      <Chevron open={mobileSub === item.label} />
+                    </span>
                   </button>
                   </div>
                   <div className={`accordion-body ${mobileSub === item.label ? 'open' : ''}`}>
