@@ -4,8 +4,7 @@ import Reveal from '../components/ui/Reveal'
 import './InquiryPages.css'
 import './RecruitmentPage.css'
 import {MapPin} from 'lucide-react'
-
-const EMAIL = 'info@humanplus.xyz'
+import { site } from '../data/site'
 
 /* ── Career / Recruitment ───────────────────────────────────────────
    Existing editorial hero followed by workplace information. A quiet, editorial hero that mirrors
@@ -19,10 +18,10 @@ export default function RecruitmentPage() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL)
+      await navigator.clipboard.writeText(site.email)
     } catch {
       const input = document.createElement('textarea')
-      input.value = EMAIL
+      input.value = site.email
       input.style.position = 'fixed'
       input.style.opacity = '0'
       document.body.appendChild(input)
@@ -61,7 +60,7 @@ export default function RecruitmentPage() {
           aria-label={translate(copied ? 'Email address copied' : 'Copy email address')}
           className="mt-12 inline-flex min-w-[19.5rem] max-w-full items-center justify-center rounded-full bg-brand px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
-          {translate(copied ? 'Copied!' : EMAIL)}
+          {translate(copied ? 'Copied!' : site.email)}
         </Reveal>
       </div>
     </section>

@@ -26,6 +26,8 @@
 .catalog-footer { height:var(--catalog-bottom);min-height:0;box-sizing:border-box; }
 .catalog-controls { position:absolute;left:50%;transform:translateX(-50%); }
 .catalog-footer select { margin-left:auto; }
+.catalog-contact-email { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.catalog-zoom > .catalog-contact-email { inset:4px; width:calc(100% - 8px); height:calc(100% - 8px); }
 .catalog-zoom { padding:4px;overflow:hidden;display:flex;align-items:center;justify-content:center; }
 .catalog-zoom>img { width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;box-shadow:none;user-select:none; }
 .catalog-turn-prev,.catalog-turn-prev .catalog-book { cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M32 20H8m10-10L8 20l10 10' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 20H8m10-10L8 20l10 10' fill='none' stroke='%2330312f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 20 20,w-resize; }

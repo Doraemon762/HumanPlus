@@ -46,7 +46,14 @@ try{
  assert(renderToStaticMarkup(React.createElement(nav.default,{path:'/'})).includes('site-language-toggle'))
  i18n.setSiteLanguage('en');assert.equal(i18n.translate('Home'),'Home')
  i18n.setSiteLanguage('zh');assert.equal(i18n.translate('Home'),'首页')
- assert.equal(i18n.translate('info@humanplus.xyz'),'info@humanplus.xyz')
+ const {site}=await server.ssrLoadModule('/src/data/site.js')
+ assert.equal(site.email,'info@humanplusai.cn')
+ for(const language of ['en','zh']){
+  i18n.setSiteLanguage(language)
+  for(const Component of [footer.default,modules.RecruitmentPage.default,modules.ContactPage.default]){
+   assert(renderToStaticMarkup(React.createElement(Component)).includes(site.email),language+' company email')
+  }
+ }
  assert.equal(i18n.translate('IMU'),'IMU')
  console.log('Remaining Latin-only labels (brand names, units and conference names allowed):\n'+[...unknown].sort().join('\n'))
  console.log('English default, reversible language switch, unchanged DOM structure verified.')

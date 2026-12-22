@@ -5,6 +5,7 @@
  */
 
 export const site = {
+  email: 'info@humanplusai.cn',
   nameEn: 'HumanPlus',
   icp: { number: '沪ICP备2026066700号-1', href: 'https://beian.miit.gov.cn/' },
   nameZh: 'HumanPlus',

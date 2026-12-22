@@ -60,7 +60,7 @@ export default function Footer() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('info@humanplus.xyz')
+      await navigator.clipboard.writeText(site.email)
       setEmailCopied(true)
       window.setTimeout(() => setEmailCopied(false), 1600)
     } catch {
@@ -91,7 +91,7 @@ export default function Footer() {
               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
               <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
               <path d="M3 7l9 6l9 -6" />
-            </svg>{translate("info@humanplus.xyz")}</button>
+            </svg>{site.email}</button>
               <span role="status" aria-live="polite" className="inline-flex h-[26px] items-center text-xs leading-none text-white/70">{translate(emailCopied ? 'Copied' : '')}</span>
             </div>
 

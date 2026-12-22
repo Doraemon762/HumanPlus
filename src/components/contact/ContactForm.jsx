@@ -1,6 +1,6 @@
 import {translate, useSiteLanguage} from '../../i18n'
 import { useState } from 'react'
-import { nav } from '../../data/site'
+import { nav, site } from '../../data/site'
 
 /* Web3Forms key — pulled from a Vite env var so the real key is never
    hard-coded in source or committed. See .env.example for setup. */
@@ -102,6 +102,7 @@ export default function ContactForm() {
     setErrors(e)
     if (Object.keys(e).length) return
 
+    if (!IS_CONFIGURED || status === 'sending') return
     setStatus('sending')
     const payload = {
       access_key: ACCESS_KEY,
@@ -125,7 +126,7 @@ export default function ContactForm() {
         body: JSON.stringify(payload),
       })
       const data = await res.json()
-      setStatus(data.success ? 'success' : 'error')
+      setStatus(res.ok && data.success ? 'success' : 'error')
     } catch {
       setStatus('error')
     }
@@ -187,8 +188,9 @@ export default function ContactForm() {
         <div className="mb-8 rounded-xl border border-[#b42318]/30 bg-[#b42318]/5 px-4 py-3 text-sm text-[#b42318]">{translate("Something went wrong. Please try again.")}</div>
       )}
       {!IS_CONFIGURED && (
-        <div className="mb-8 rounded-xl border border-brandLine/40 bg-brandSoft px-4 py-3 text-sm text-ink/70">{translate("Demo mode: add your Web3Forms access key in")}{translate(' ')}
-          <code className="font-mono text-brand">{translate(".env")}</code>{translate(" (")}<code className="font-mono text-brand">{translate("VITE_WEB3FORMS_ACCESS_KEY")}</code>{translate(") to enable live email delivery.")}</div>
+        <p role="status" className="mb-8 text-sm text-ink/70">
+          {translate("This form is unavailable. Please email us at")} <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
       )}
 
       {/* ── Contact Details ── */}
@@ -284,10 +286,10 @@ export default function ContactForm() {
       </div>
 
       {/* ── Submit ── */}
-      <div className="mt-8 flex items-center">
+      <div className="mt-8 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={sending}
+          disabled={sending || !IS_CONFIGURED}
           className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-1 focus-visible:ring-brandLine"
         >
           {translate(sending ? 'Sending…' : 'Submit Inquiry')}
@@ -298,6 +300,11 @@ export default function ContactForm() {
             >{translate("→")}</span>
           )}
         </button>
+        {IS_CONFIGURED && (
+          <p className="text-sm text-ink/70">
+            {translate("Or email us at")} <a className="underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        )}
       </div>
     </form>
   )
