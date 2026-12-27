@@ -466,6 +466,7 @@
   "Help turn natural human movement into data that advances embodied intelligence and robot learning.": "将自然的人体动作转化为数据，推动具身智能与机器人学习",
   "GLOVE in motion": "手部动作演示",
   "Simulated and robotic hand demonstration": "仿真手与机械手演示",
+  "Full-body motion capture suit with 10 IMUs": "内置 10 个惯性传感器的全身动捕服",
   "Garment-based full-body motion capture": "服装式全身动作捕捉",
   "Strap-based full-body motion capture": "绑带式全身动作捕捉",
   "Head-worn stereo vision and inertial sensing": "头戴式双目视觉与惯性感知",

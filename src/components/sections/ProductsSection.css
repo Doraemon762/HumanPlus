@@ -20,6 +20,10 @@
 @media (min-width: 1800px) { .home-product-copy { padding-top: 64px; } }
 @media (max-width: 767px) { .home-products { padding: 10px; } .home-products-grid { grid-template-columns: 1fr; gap: 10px; } .home-product { height: auto; min-height: 630px; } .home-product-copy { padding: 35px 20px 12px; } .home-product-visual { height: 360px; flex: none; padding: 18px 10% 30px; } .home-product-copy h2 { font-size: 48px; } .home-product-description { font-size: 18px; margin-bottom: 20px; } .home-product--pulse .home-product-visual { padding: 0; } }
 @media (prefers-reduced-motion: reduce) { .home-product-visual img, .home-product-link-arrow { transition: none; } }
+/* Size the visible subjects independently of their transparent canvases. */
+.home-product--cap { --product-art-width: 72%; }
+.home-product--pulse { --product-art-width: 82%; }
+.home-product .home-product-visual img { max-width: var(--product-art-width, 100%); }
 @media (min-width: 768px) {
   :is(.home-page, .hardware-overview) .home-products .home-product {
     display: grid;
@@ -43,6 +47,9 @@
     min-width: 0;
     min-height: 0;
     padding: 20px 8% 20px 0;
+  }
+  :is(.home-page, .hardware-overview) .home-products .home-product--weave .home-product-visual {
+    padding: 12px 5% 12px 0;
   }
   :is(.home-page, .hardware-overview) .home-products .home-product .home-product-visual img {
     width: 100%;

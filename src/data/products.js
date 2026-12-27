@@ -1,10 +1,10 @@
 /**
  * Products — framework placeholders only. No specs, no fabricated
  * parameters. Product names follow the approved nav wording; note
- * Motion-0's IMU count is rendered "11-IMU" (per spec, not "11IMU").
+ * Motion-0's IMU count is rendered "10-IMU" (per spec, not "11IMU").
  *
  * Hardware product line (formerly "Products"):
- *   motion-0      → 11-IMU full-body suit (featured on home)
+ *   motion-0      → 10-IMU full-body suit (featured on home)
  *   motion-strap  → 18-IMU strap (placeholder — no specs/assets invented)
  *   glove-0       → hand capture (trapezoid on home)
  *   vision-0      → egocentric video (trapezoid on home)
@@ -21,12 +21,11 @@ export const products = [
   {
     id: 'motion-0',
     name: 'WEAVE',
-    subtitle: '11-IMU',
+    subtitle: '10-IMU',
     layout: 'featured',
     href: '/hardware/weave',
-    // Placeholder copy — real descriptions come later.
-    description: 'Product description goes here.',
-    image: null, // future asset; #252525 plate renders until then
+    description: 'Full-body motion capture suit with 10 IMUs',
+    image: 'images/motion-0/weave-suit-final.webp',
   },
   {
     id: 'motion-strap',

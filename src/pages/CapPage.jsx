@@ -23,7 +23,7 @@ export default function CapPage() {
   return <div className="cap-page pulse-page">
     <section className="pulse-hero cap-hero">
       <Reveal><h1>{translate("CAP")}</h1><p className="pulse-lead">{translate("Capture a first-person view")}<br />{translate("Record motion in sync")}</p><p className="pulse-sub">{translate("Synchronized stereo cameras and IMUs")}<br />{translate("Record first-person video and head pose")}</p><a className="pulse-contact" href="#/contact">{translate("Contact Us ↗")}</a></Reveal>
-      <OptimizedImage sizes="(max-width: 767px) 90vw, 55vw" src="images/products/cap.png" alt={translate("HumanPlus CAP with integrated stereo cameras")} fetchPriority="high" />
+      <OptimizedImage sizes="(max-width: 1023px) 70vw, 35vw" src="images/products/cap.png" alt={translate("HumanPlus CAP with integrated stereo cameras")} fetchPriority="high" />
     </section>
     <section className="pulse-feature cap-vision">
       <div className="cap-vision-art" aria-hidden="true"><svg viewBox="0 0 500 400" fill="none"><path d="M165 240 30 55h290L165 240Zm170 0L190 55h280L335 240Z" fill="currentColor" opacity=".045"/><path d="M165 240 30 55m135 185L320 55M335 240 190 55m145 185L470 55" stroke="currentColor" opacity=".18"/><rect x="105" y="220" width="290" height="80" rx="28" stroke="currentColor" strokeWidth="3"/><circle cx="165" cy="260" r="22" stroke="currentColor" strokeWidth="3"/><circle cx="335" cy="260" r="22" stroke="currentColor" strokeWidth="3"/><circle cx="165" cy="260" r="8" fill="currentColor" opacity=".4"/><circle cx="335" cy="260" r="8" fill="currentColor" opacity=".4"/></svg><span>{translate("STEREO VISION")}</span></div>
