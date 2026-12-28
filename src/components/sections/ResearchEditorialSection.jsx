@@ -19,7 +19,7 @@ const paperDetails = {
     abstract: 'We propose DisPad, an elbow-pad prototype with sparse soft sensors for joint-motion tracking, achieving robust tracking across device displacements with a 9.82-degree average error.',
   },
   'Computational Design of Wiring': {
-    venue: 'SIGGRAPH Asia (ACM TOG)',
+    venue: 'SIGGRAPH Asia 2023 Conference Papers',
     abstract: 'We formulate smart-clothing wiring layout design as a deformation-weighted Steiner tree problem, achieving a 77% reduction in wire strain energy over baseline designs.',
   },
   'Loose Inertial Poser:': {

@@ -27,7 +27,7 @@ export const research = [
     image: 'images/research/research-clotho.png',
     href: '#research',
     links: [
-      { label: 'Paper', href: 'https://arxiv.org/abs/2601.01360' },
+      { label: 'Paper', href: 'https://doi.org/10.1145/3842534' },
       { label: 'Project', href: 'https://clotho-mocap.github.io/' },
     ],
     highlight: null,

@@ -25,7 +25,7 @@ const PHASES = [
       {
         "year": "2023",
         "title": "Computational Design of Wiring Layout on Tight Suits with Minimal Motion Resistance",
-        "venue": "SIGGRAPH Asia 2023 (ACM TOG)",
+        "venue": "SIGGRAPH Asia 2023 Conference Papers",
         "href": "https://arxiv.org/abs/2309.10226",
         "links": [
           {
