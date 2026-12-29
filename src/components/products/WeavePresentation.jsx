@@ -31,10 +31,6 @@ export default function WeavePresentation() {
       <div className="weave-art"><Picture src="images/motion-0/weave-garment-set.png" alt={translate("Loose-fitting WEAVE jacket and trousers for comfortable extended wear")} /></div>
       <Reveal><h2>{translate("Comfortable to wear")}</h2><p>{translate("A loose-fitting garment designed for extended wear.")}</p></Reveal>
     </section>
-    <section className="weave-screen weave-wash">
-      <Reveal><h2>{translate("Easy to wash")}</h2><p>{translate("Washable for straightforward everyday care and cleaning.")}</p></Reveal>
-      <div className="weave-pair"><Picture src={root + 'fabric-beige.jpg'} alt={translate("WEAVE beige fabric detail")} /><Picture src={root + 'fabric-blue.jpg'} alt={translate("WEAVE blue fabric detail")} /></div>
-    </section>
     <section id="weave-teleoperation" className="weave-screen weave-teleoperation">
       <Reveal><h2>{translate("Can be used for")}<br />{translate("robot teleoperation")}</h2><p>{translate("Use captured human movement to teleoperate robots.")}</p></Reveal>
       <div className="weave-film"><DeferredVideo src="videos/motion-0/wear-to-capture.mp4" poster="videos/motion-0/wear-to-capture-poster.jpg" autoPlay muted loop playsInline disablePictureInPicture aria-label={translate("WEAVE robot teleoperation demonstration")} /></div>

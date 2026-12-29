@@ -37,6 +37,10 @@ export default function MotionZeroSpecs() {
                 <span className="mzs-val">{language === 'zh' ? ZH_SPECS[index] : row.key === 'Communication & Synchronization' ? <>2.4 GHz Wi-Fi / UDP;<br />NTP ≤ 20 ms</> : translate(row.value)}</span>
               </div>
             ))}
+            <div className="mzs-row">
+              <span className="mzs-key">{translate("Garment care")}</span>
+              <strong className="mzs-val">{translate("Do not wash")}</strong>
+            </div>
           </div>
 
           <figure className="mzs-visual">
