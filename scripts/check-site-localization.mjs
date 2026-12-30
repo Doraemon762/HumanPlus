@@ -65,7 +65,8 @@ function checkWeave(html,zh) {
   '60 Hz','2.4 GHz BLE',zh?'专用 USB 接收器':'dedicated USB receiver','USB-C','HPS (.hpmrec)','BVH / FBX / CSV',
   zh?'静态精度 2.0°，动态精度 3.5°':'2.0° static accuracy and 3.5° dynamic accuracy',
   zh?'90% 锦纶，10% 氨纶':'90% nylon, 10% spandex',
-  zh?'2 分钟以内穿好，通常约 1 分 30 秒':'within 2 minutes. Most people take about 90 seconds',
+  zh?'熟练后 30 秒穿戴':'Suit up in 30 seconds with practice.',
+  zh?'以实际穿戴时间为准。':'Actual suit-up time may vary.',
   zh?'10秒快速标定':'Calibrate in 10 seconds',
  ]){
   assert(intro.includes(term),'Missing WEAVE overview detail: '+term)

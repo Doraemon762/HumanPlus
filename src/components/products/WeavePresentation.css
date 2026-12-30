@@ -251,7 +251,8 @@
   align-items: center;
 }
 .weave-fit .weave-copy { align-self: end; }
-.weave-page .weave-fit p { max-width: 32ch; }
+.weave-page .weave-fit p { max-width: 36ch; }
+.weave-fit p small { display: block; margin-top: 6px; font-size: .85em; }
 .weave-views {
   grid-area: 1 / 2 / 3;
   position: relative;

@@ -163,7 +163,9 @@ function FitStudy({ t }) {
     <section id="weave-fit" className="weave-fit" aria-labelledby="weave-fit-title">
       <div className="weave-copy">
         <h2 id="weave-fit-title">{t('Easy to put on', '更快，穿戴从简')}</h2>
-        <p>{t('Put on WEAVE within 2 minutes. Most people take about 90 seconds.', '2 分钟以内穿好，通常约 1 分 30 秒。')}</p>
+        <p>{t('Suit up in 30 seconds with practice.', '熟练后 30 秒穿戴')}
+          <small>{t('Actual suit-up time may vary.', '以实际穿戴时间为准。')}</small>
+        </p>
       </div>
       <div className="weave-views" id="weave-product-image" aria-live="polite">
         {views.map(([file, , alt], index) => (
