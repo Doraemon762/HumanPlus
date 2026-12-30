@@ -1,5 +1,5 @@
 import {translate, useSiteLanguage} from '../i18n'
-import OptimizedImage from '../components/ui/OptimizedImage'
+import MotionHands from '../components/ui/MotionHands'
 import DeferredVideo from '../components/ui/DeferredVideo'
 import { useEffect, useRef, useState } from 'react'
 import Reveal from '../components/ui/Reveal'
@@ -15,7 +15,7 @@ const easeInOutCubic = (t) =>
  * Robot — standalone route (/#/robot), NOT a home-section.
  *
  * Structure:
- *   1. Hero  — robot.png centred on a pure-white canvas, brand tagline above.
+ *   1. Hero  — robotic and human hands centred on white, brand tagline above.
  *   2. Human → Robot video stage — ONE 100vh section holding two stacked
  *      full-bleed videos (human soccer, then robot soccer). The two are NOT
  *      separate scroll sections: they are two visual states of the same
@@ -30,7 +30,6 @@ const easeInOutCubic = (t) =>
  */
 export default function RobotPage() {
   useSiteLanguage()
-  const heroImg = import.meta.env.BASE_URL + 'images/robot/robot.png'
   const humanVideo = import.meta.env.BASE_URL + 'videos/robot/human-soccer.mp4'
   const robotVideo = import.meta.env.BASE_URL + 'videos/robot/robot-soccer.mp4'
 
@@ -144,21 +143,15 @@ export default function RobotPage() {
         />
 
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl flex-col items-center justify-center px-6 pb-12 text-center lg:px-10">
-          {/* Brand tagline — display face (default sans-serif), large one-line headline in soft #333 */}
           <Reveal
             as="p"
             delay={1}
-            className="max-w-full font-display font-normal leading-[1.12] tracking-[0.06em] text-[#333333] whitespace-nowrap text-[clamp(1.5rem,4.6vw,3rem)]"
+            className="max-w-full font-display font-normal leading-[1.2] tracking-[0.035em] text-[#333333] text-balance text-[clamp(1.4rem,4.6vw,3rem)]"
           >{translate("Capturing Humans, Empowering Robots")}</Reveal>
 
           {/* Core visual — centred, original ratio, never cropped / stretched / distorted */}
           <Reveal delay={2} className="mt-8 flex w-full justify-center md:mt-12">
-            <OptimizedImage
-              src={heroImg}
-              alt={translate("A robot and a human reach toward each other — the human wears HumanPlus smart apparel and gloves, symbolising the link between human motion capture and robotic intelligence.")}
-              className="h-auto w-auto max-w-full object-contain drop-shadow-[0_24px_60px_rgba(17,17,17,0.10)]"
-              style={{ maxHeight: 'min(52vh, 560px)' }}
-            />
+            <MotionHands label={translate("A robotic hand and a bare human hand reach toward each other.")} />
           </Reveal>
         </div>
       </section>

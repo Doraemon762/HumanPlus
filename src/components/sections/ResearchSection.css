@@ -1,26 +1,90 @@
-.home-paper-section { --paper-inset: max(6vw, calc((100vw - 1440px) / 2)); background: #f5f5f7; color: #1d1d1f; padding: 30px 0 24px; overflow: hidden; scroll-margin-top: 72px; }
-.home-paper-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 0 var(--paper-inset); margin-bottom: 18px; }
-.home-paper-heading h2 { font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: 0; }
-.home-paper-heading > a { display: inline-flex; align-items: center; gap: 4px; color: #397edb; font-size: 17px; flex-shrink: 0; }
-.home-paper-track { display: flex; gap: 24px; padding: 12px var(--paper-inset) 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--paper-inset); scrollbar-width: none; }
+.home-paper-section {
+  --paper-inset: var(--inset, 5vw);
+  --card-gap: clamp(16px, 1.55vw, 28px);
+  --columns: 3;
+  padding: clamp(24px, 3vw, 58px) 0 0;
+  background: var(--hp-paper, #f5f5f5);
+  color: #1d1d1f;
+  font-weight: 400;
+  scroll-margin-top: 0;
+}
+.home-paper-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-inline: var(--paper-inset);
+  margin-bottom: clamp(14px, 1.55vw, 26px);
+}
+.home-paper-heading h2 { font-size: clamp(36px, 3.8vw, 68px); font-weight: 550; line-height: 1.14; letter-spacing: -.025em; }
+.home-paper-heading > a { display: inline-flex; align-items: center; gap: 4px; font-weight: 530; font-size: clamp(14px, 1.06vw, 18px); }
+.home-paper-track {
+  display: flex;
+  gap: var(--card-gap);
+  margin-inline: var(--paper-inset);
+  padding-block: 6px 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
 .home-paper-track::-webkit-scrollbar { display: none; }
-.paper-card { position: relative; display: flex; flex-direction: column; flex: 0 0 400px; min-width: 0; height: clamp(380px, calc(100svh - 285px), 510px); background: #fff; border-radius: 28px; overflow: hidden; scroll-snap-align: start; transition: transform .3s cubic-bezier(0, 0, .5, 1); }
-.paper-card-copy { padding: 24px 26px 0; }
-.paper-card-venue { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 0 0 16px; }
-.paper-card h3 { font-size: clamp(25px, 2.1vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: 0; margin: 0; text-wrap: balance; }
-.paper-card-description { font-size: 16px; line-height: 1.45; margin: 16px 0 0; }
-.paper-card-image { display: flex; align-items: center; justify-content: center; width: 100%; height: 230px; min-height: 160px; padding: 12px 14px 24px; margin: auto 0 0; }
-.paper-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.paper-round-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 0; border-radius: 50%; background: #e8e8ed; color: #636366; transition: background 100ms linear, color 100ms linear, opacity 100ms linear; }
+.paper-card {
+  --pad: clamp(19px, 1.7vw, 30px);
+  flex: 0 0 calc((100% + var(--card-gap)) / var(--columns) - var(--card-gap));
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  gap: clamp(16px, 1.45vw, 26px);
+  padding: var(--pad) var(--pad) 62px;
+  border-radius: var(--hp-card-radius, 24px);
+  background: white;
+  scroll-snap-align: start;
+  transition: transform .24s ease;
+}
+.paper-card-venue { margin: 0 0 12px; font-weight: 600; line-height: 1.4; }
+.paper-card h3 {
+  margin: 0;
+  font-size: clamp(17px, 1.36vw, 22px);
+  font-weight: 560;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.paper-card:lang(zh) h3 { line-height: 1.5; letter-spacing: 0; }
+.paper-card-description {
+  margin: 12px 0 0;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.55;
+  color: #676767;
+}
+.paper-card:lang(zh) .paper-card-description { line-height: 1.65; }
+/* Keep the diagram next to its abstract, even on tall displays. */
+.paper-card-image { margin: 0; aspect-ratio: 1.78; width: 100%; position: relative; }
+.paper-card-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+.paper-round-button { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; padding: 0; border: 0; border-radius: 50%; background: #e8e8e8; color: #505050; transition: background 120ms ease; }
 .paper-card-open { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer; border-radius: inherit; }
-.paper-card-open .paper-round-button { position: absolute; right: 24px; bottom: 24px; width: 36px; height: 36px; color: #fff; background: #1d1d1f; }
-.paper-card-open:hover .paper-round-button, .paper-dialog-close:hover { background: #333336; }
-.home-paper-navigation { display: flex; justify-content: flex-end; gap: 16px; padding: 8px var(--paper-inset) 0; }
-.home-paper-navigation button:not(:disabled):hover { background: #dfdfe4; color: #1d1d1f; }
+.paper-card-open .paper-round-button { position: absolute; right: var(--pad); bottom: 16px; width: 34px; height: 34px; color: white; background: #1d1d1f; }
+.paper-card-open:hover .paper-round-button, .paper-dialog-close:hover { background: #333; }
+.home-paper-navigation { display: flex; justify-content: flex-end; gap: 12px; padding: 0 var(--paper-inset); }
+.home-paper-navigation button:not(:disabled):hover { background: #dedede; color: #1d1d1f; }
 .home-paper-navigation button:disabled { opacity: .35; cursor: default; }
-.home-paper-section button:focus-visible, .home-paper-track:focus-visible, .paper-dialog button:focus-visible, .paper-dialog a:focus-visible { outline: 2px solid #5a9cfc; outline-offset: 4px; }
+.home-paper-section button:focus-visible, .home-paper-track:focus-visible, .paper-dialog button:focus-visible, .paper-dialog a:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 4px; }
 .paper-card-open:focus-visible { outline-offset: -5px !important; }
-.paper-dialog { position: fixed; inset: 0; margin: auto; width: min(1120px, calc(100% - 80px)); max-width: none; max-height: calc(100svh - 64px); padding: 0; border: 0; border-radius: 36px; background: #fff; color: #1d1d1f; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+@media (max-width: 1160px) {
+  .home-paper-section { --columns: 2; }
+  .paper-card { --pad: clamp(19px, 2.5vw, 28px); }
+}
+@media (max-width: 740px) {
+  .home-paper-section { --columns: 1; }
+  .home-paper-heading h2 { font-size: clamp(26px, 6.95vw, 36px); }
+  .home-paper-heading > a { font-size: 13px; }
+  .paper-card { flex-basis: min(100%, 440px); }
+  .paper-card-venue .paper-venue-line img { max-width: min(25vw, 96px); }
+}
+.paper-dialog { position: fixed; inset: 0; margin: auto; width: min(820px, calc(100% - 48px)); max-width: none; max-height: calc(100svh - 48px); padding: 0; border: 0; border-radius: 26px; background: #fff; color: #1d1d1f; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .paper-dialog::-webkit-scrollbar { display: none; }
 .paper-venue-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
 .paper-venue-line img { width: auto; height: 30px; max-width: 100px; object-fit: contain; flex-shrink: 0; }
@@ -28,134 +92,36 @@
 .paper-dialog[open] { animation: paper-dialog-in 350ms cubic-bezier(.16, 1, .3, 1); }
 .paper-dialog::backdrop { background: rgb(0 0 0 / .46); backdrop-filter: blur(8px); }
 .paper-dialog-toolbar { display: flex; justify-content: flex-end; position: sticky; top: 0; height: 0; z-index: 2; }
-.paper-dialog-close { margin: 22px 22px 0 0; background: #1d1d1f; color: #fff; cursor: pointer; }
-.paper-dialog-content { padding: 90px 9% 72px; }
-.paper-dialog-venue { margin: 0 0 24px; font-size: 20px; font-weight: 600; }
-.paper-dialog h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 600; line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+.paper-dialog-close { width: 34px; height: 34px; margin: 18px 18px 0 0; background: #1d1d1f; color: #fff; cursor: pointer; }
+.paper-dialog-content { padding: clamp(24px, 4svh, 34px) 42px; }
+.paper-dialog-venue { margin: 0 30px 14px 0; font-size: 15px; font-weight: 600; }
+.paper-dialog-venue img { height: 26px; }
+.paper-dialog h2 { font-size: clamp(26px, 3.6svh, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+.paper-dialog:lang(zh) h2 { line-height: 1.35; letter-spacing: 0; }
 .paper-dialog-award { margin-top: 24px; font-size: 17px; font-weight: 600; }
-.paper-dialog-description { margin-top: 32px; font-size: 20px; line-height: 1.6; color: #515154; }
-.paper-dialog-links { display: flex; flex-wrap: wrap; gap: 20px 28px; margin: 28px 0 48px; }
-.paper-dialog-links a { position: relative; display: inline-flex; align-items: center; gap: 6px; padding-bottom: 1px; font-size: 17px; color: #397edb; text-decoration: none; }
+.paper-dialog-description { margin-top: 14px; font-size: 16px; line-height: 1.55; color: #515154; }
+.paper-dialog-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 14px 0 20px; }
+.paper-dialog-links a { position: relative; display: inline-flex; align-items: center; gap: 6px; padding-bottom: 1px; font-size: 15px; color: #397edb; text-decoration: none; }
 .paper-dialog-links a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 250ms ease; }
 .paper-dialog-links a:hover::after, .paper-dialog-links a:focus-visible::after { transform: scaleX(1); }
 .home-paper-heading > a:hover { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .paper-dialog-image { margin: 0; }
-.paper-dialog-image img { display: block; width: 100%; height: auto; }
+.paper-dialog-image img { display: block; width: 100%; height: auto; max-height: clamp(180px, 100svh - 390px, 414px); object-fit: contain; }
 @keyframes paper-dialog-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@media (hover: hover) and (pointer: fine) { .paper-card:hover { transform: scale(1.015); } }
+@media (hover: hover) and (pointer: fine) {
+  .paper-card:hover { transform: translateY(-3px); }
+}
 @media (max-width: 767px) {
-  .home-paper-section { --paper-inset: 24px; padding: 28px 0 24px; }
-  .home-paper-heading { flex-direction: column; gap: 18px; margin-bottom: 24px; }
-  .home-paper-heading h2 { font-size: 32px; }
-  .home-paper-track { gap: 20px; }
-  .paper-card { flex-basis: min(360px, calc(100vw - 72px)); height: clamp(365px, calc(100svh - 285px), 480px); border-radius: 24px; }
-  .paper-card-copy { padding: 28px 26px 0; }
-  .paper-card h3 { font-size: 25px; }
-  .paper-card-venue { font-size: 13px; }
-  .paper-card-description { font-size: 16px; }
-  .paper-card-image { height: 210px; padding-inline: 12px; }
   .paper-dialog { width: calc(100% - 24px); max-height: calc(100svh - 24px); border-radius: 24px; }
-  .paper-dialog-content { padding: 82px 26px 36px; }
-  .paper-dialog h2 { font-size: 30px; }
-  .paper-dialog-venue { font-size: 16px; }
-  .paper-dialog-description { font-size: 17px; }
-  .paper-dialog-links { margin-bottom: 32px; }
-  .paper-dialog-close { margin: 16px 16px 0 0; }
+  .paper-dialog-content { padding: 20px clamp(18px, 5vw, 32px) 24px; }
+  .paper-dialog h2 { font-size: clamp(21px, 5.7vw, 26px); overflow-wrap: anywhere; }
+  .paper-dialog-venue { font-size: 13px; margin-right: 40px; }
+  .paper-dialog-venue img { height: 22px; max-width: 70px; }
+  .paper-dialog-description { font-size: 15px; }
+  .paper-dialog-image img { max-height: none; }
+  .paper-dialog-close { margin: 14px 14px 0 0; }
+  .paper-dialog-close::after { content: ''; position: absolute; inset: 9px 9px auto auto; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .paper-card { transition: none; } .paper-dialog[open] { animation: none; } }
-
-/* Full publication titles, never editorial substitutes or clipped headings. */
-.paper-card { height:auto; min-height:560px; }
-.paper-card h3 { font-size:clamp(21px,1.7vw,24px); line-height:1.32; text-wrap:pretty; overflow-wrap:break-word; }
-.paper-card-description { font-size:14px; line-height:1.65; }
-.paper-card-image { flex:none; height:210px; margin:auto 0 54px; }
-html:lang(zh-CN) .paper-card h3 { font-size:22px; line-height:1.5; }
-@media(max-width:767px) { .paper-card { height:auto; min-height:540px; }.paper-card h3 { font-size:21px; }.paper-card-image { height:190px; } }
-
-/* Longer source abstracts stay fully visible, with quieter complete titles. */
-.paper-card h3 { font-size:clamp(18px,1.4vw,20px); line-height:1.4; }
-html:lang(zh-CN) .paper-card h3 { font-size:19px; line-height:1.55; }
-.paper-card-description { color:#72757a; font-size:14px; line-height:1.75; margin:16px 0 28px; }
-html:lang(zh-CN) .paper-card-description { line-height:1.85; }
-
-/* Hide the stray rule along the right edge of the LIP source figure. */
+.paper-dialog-image img[src*="research-lip"] { width:auto; height:auto; max-width:100%; flex:none; margin-inline:auto; }
 :is(.paper-card-image,.paper-dialog-image,.research-editorial-media) img:is([src*="research-lip"],[src*="loose-poser"]) { clip-path:inset(0 1.5% 0 0); }
-
-/* Wider, more compact cards leave the carousel controls in view. */
-.paper-card { flex-basis:clamp(420px,32vw,470px); height:auto; min-height:0; padding-bottom:52px; }
-.paper-card-copy { padding:22px 24px 0; }
-.paper-card-venue { margin-bottom:12px; }
-.paper-card-description { margin:12px 0 10px; line-height:1.6; }
-html:lang(zh-CN) .paper-card-description { line-height:1.75; }
-.paper-card-image { height:clamp(125px,20svh,175px); min-height:0; margin:0; padding:0 20px; }
-.home-paper-track { align-items:stretch; padding-top:4px; padding-bottom:12px; }
-.home-paper-navigation { padding-top:0; }
-.paper-card-open .paper-round-button { right:20px; bottom:14px; }
-@media(max-width:767px) {
-  .paper-card { flex-basis:min(88vw,420px); min-height:0; }
-  .paper-card-image { height:150px; }
-  .home-paper-heading h2 { font-size:34px; }
-}
-
-/* Keep the carousel and its navigation together within a desktop screen. */
-.paper-card { flex-basis:clamp(460px,36vw,540px); }
-@media(min-width:768px) {
-  .home-paper-section { padding-top:20px; padding-bottom:16px; }
-  .home-paper-heading { margin-bottom:12px; }
-  .home-paper-heading h2 { font-size:clamp(32px,3.2vw,44px); line-height:1.1; }
-  .paper-card-copy { padding:20px 24px 0; }
-  .paper-card-description { margin-top:10px; margin-bottom:8px; line-height:1.55; }
-  html:lang(zh-CN) .paper-card-description { line-height:1.65; }
-  .paper-card-image { height:clamp(100px,18svh,150px); }
-  .home-paper-navigation .paper-round-button { width:38px; height:38px; }
-}
-@media(max-width:767px) { .paper-card { flex-basis:min(90vw,460px); } }
-
-/* English abstracts need a wider measure to keep the carousel compact. */
-@media(min-width:768px) {
-  html:lang(en) .paper-card { flex-basis:clamp(500px,39vw,590px); padding-bottom:48px; }
-  html:lang(en) .paper-card h3 { font-size:18px; line-height:1.3; }
-  html:lang(en) .paper-card-description { font-size:13px; line-height:1.5; margin:10px 0 6px; }
-  html:lang(en) .paper-card-image { height:clamp(95px,17svh,145px); padding-inline:20px; }
-  html:lang(en) .paper-card-copy { padding-top:18px; }
-  html:lang(en) .paper-card-venue { margin-bottom:10px; }
-}
-
-/* Restore a taller card proportion without pushing controls below short screens. */
-@media(min-width:768px) {
-  .home-paper-section .paper-card { min-height:clamp(440px,64svh,610px); }
-  .home-paper-section .paper-card-copy { padding-top:24px; }
-  .home-paper-section .paper-card-description { margin-bottom:14px; }
-  .home-paper-section .paper-card-image { height:clamp(145px,22svh,210px); margin-top:auto; }
-}
-
-/* Narrow the entire card while preserving a single left-aligned text column. */
-@media(min-width:768px) {
-  .home-paper-section .paper-card,
-  html:lang(en) .home-paper-section .paper-card {
-    flex-basis:clamp(380px,30vw,460px);
-  }
-}
-.home-paper-section .paper-card h3,
-.home-paper-section .paper-card-description {
-  width:auto;
-  margin-left:0;
-  margin-right:0;
-  text-align:left;
-}
-
-/* Add a little vertical breathing room to the narrower cards. */
-@media(min-width:768px) {
-  .home-paper-section .paper-card { min-height:clamp(475px,68svh,650px); }
-}
-
-/* Reserve a separate footer for the plus button, clear of every figure. */
-.home-paper-section .paper-card,
-html:lang(en) .home-paper-section .paper-card {
-  padding-bottom:68px;
-}
-.home-paper-section .paper-card-open .paper-round-button { bottom:16px; }
-.home-paper-section .home-paper-navigation { padding-top:10px; }
-@media(min-width:768px) {
-  .home-paper-section .paper-card { min-height:clamp(495px,70svh,675px); }
-}

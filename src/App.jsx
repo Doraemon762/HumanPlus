@@ -8,8 +8,9 @@ import useRouteWarmup from './hooks/useRouteWarmup'
 import {routeLoaders} from './routeLoaders'
 const HomePage = lazy(routeLoaders.home)
 const ProductsPage = lazy(routeLoaders.hardware)
+const StudioPage = lazy(routeLoaders.studio)
 const ProductDetailPage = lazy(routeLoaders.product)
-const ResearchPage = lazy(routeLoaders.research)
+const AboutPage = lazy(routeLoaders.about)
 const RobotPage = lazy(routeLoaders.robot)
 const NewsPage = lazy(routeLoaders.news)
 const ContactPage = lazy(routeLoaders.contact)
@@ -24,12 +25,13 @@ const CapPage = lazy(routeLoaders.cap)
    /products              product index
    /products/:id          product detail
    /robot                 robot overview
-   /research  /news  /contact
+   /research  /about  /news  /contact
    Hash routing (no react-router) keeps every deep link refresh-safe
    on GitHub Pages — see src/hooks/useHashRoute.js. */
 function renderRoute(path) {
   if (path === '/') return <HomePage />
   if (path === '/hardware') return <ProductsPage />
+  if (path === '/studio') return <StudioPage />
   if (path === '/hardware/glove') return <GlovePage />
   if (path === '/hardware/cap') return <CapPage />
   if (path.startsWith('/hardware/')) return <ProductDetailPage id={path.slice('/hardware/'.length)} />
@@ -37,7 +39,7 @@ function renderRoute(path) {
   // Legacy /products routes kept for backward-compatible deep links.
   if (path === '/products') return <ProductsPage />
   if (path.startsWith('/products/')) return <ProductDetailPage id={path.slice('/products/'.length)} />
-  if (path === '/research') return <ResearchPage />
+  if (path === '/about' || path === '/research') return <AboutPage />
   if (path === '/robot') return <RobotPage />
   if (path === '/news') return <NewsPage />
   if (path === '/contact') return <ContactPage />
@@ -55,9 +57,18 @@ export default function App() {
   useSiteMotion(path)
   useRouteWarmup(path)
 
-  /* New route = new page: always start at the top. */
+  /* The router owns scroll position. Native history restoration can otherwise
+     replay a stale offset after a lazy page mounts on Back or Forward. */
   useEffect(() => {
-    window.scrollTo(0, 0)
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => { window.history.scrollRestoration = previous }
+  }, [])
+
+  useEffect(() => {
+    // About resolves its own section links after the lazy page has mounted.
+    if (path === '/about' || path === '/research') return
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [path])
 
   return (

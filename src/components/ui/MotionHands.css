@@ -1,0 +1,10 @@
+.hp-touch {position:relative}
+.hp-touch img {display:block;width:100%;height:auto}
+/* Use just the robot half of the original. Match both fingertips at rest. */
+.hp-touch .hp-left {clip-path:inset(0 48.5% 0 0)}
+.hp-touch .hp-right {position:absolute;width:51.1%;right:0;top:4.05%}
+@media(prefers-reduced-motion:no-preference) {
+  .hp-touch-scroll .hp-left {transform:translateX(calc(-12% * var(--travel,1)))}
+  .hp-touch-scroll .hp-right {transform:translateX(calc(23.48% * var(--travel,1)))}
+}
+#robot-hero .hp-touch {width:min(100%,150vh,1619px)}

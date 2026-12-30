@@ -37,7 +37,7 @@ export const nav = [
       { label: 'HumanPlus1000', href: '/dataset' },
     ],
   },
-  { label: 'About', href: '/research' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
   { label: 'Careers', href: '/contact/joinus' },
 ]

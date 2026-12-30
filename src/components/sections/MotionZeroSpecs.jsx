@@ -1,57 +1,126 @@
-import {translate, useSiteLanguage} from '../../i18n'
-import OptimizedImage from '../ui/OptimizedImage'
+import { useEffect, useRef, useState } from 'react'
+import { useSiteLanguage } from '../../i18n'
+import { products } from '../../data/studioProducts'
 import './MotionZeroSpecs.css'
 
-/* Motion-0 · Device Specifications
-   Editorial spec sheet. Six rows, exact copy as supplied — no invented
-   parameters. Quiet hover only. Sits below the Performance Test module. */
+const suit = products.find(product => product.id === 'weave')
 
-// Chinese specifications transcribed from 产品手册V4_中文版.pdf, page 3.
-const ZH_SPECS = ['11 路 9 轴 IMU', '默认 66.7 Hz，可调', '实时 BVH 流', '2.4 GHz BLE 通信；NTP ≤ 20 ms', '室内 7 m', '≥ 8 小时']
-const SPECS = [
-  { key: 'Configuration', value: '11-IMU' },
-  { key: 'Sampling Rate', value: '30 Hz (Default)' },
-  { key: 'Data Output', value: '3-Axis Acceleration, Quaternion' },
-  { key: 'Communication & Synchronization', value: '2.4 GHz Wi-Fi / UDP; NTP ≤ 20 ms' },
-  { key: 'Effective Range', value: 'Up to 20 m (Indoor)' },
-  { key: 'Battery Life', value: 'Up to 8 h' },
+// Keep measurements shared. Only labels and units that need localization vary.
+const groups = [
+  ['Key specifications', '核心参数', [
+    ['Sensors', '传感器', '10 × 9-axis MEMS IMUs', '10 个九轴 MEMS 惯性传感器'],
+    ['Output rate', '数据输出频率', '60 Hz'],
+    ['Dynamic accuracy', '动态精度', '2.0°'],
+    ['Export formats', '导出格式', 'BVH / FBX / CSV'],
+    ['Wireless range', '无线距离', '10 m'],
+    ['Battery life per charge', '单次充电续航', '8–10 h', '8–10 小时'],
+  ], { photo: 'set', src: suit.image, alt: suit.alt }],
+  ['Sensors and tracking', '传感器与追踪', [
+    ['Sensor model', '传感器型号', 'EMO086'],
+    ['Sensor dimensions', '传感器尺寸', '13 × 22 × 7.5 mm'],
+    ['Internal sampling rate', '内部采样频率', 'Up to 400 Hz', '最高 400 Hz'],
+    ['Static accuracy', '静态精度', '3.5°'],
+    ['Accelerometer range', '加速度计量程', '±8 g'],
+    ['Gyroscope range', '陀螺仪量程', '±2,000°/s'],
+    ['Finger tracking', '手指追踪', 'Not supported', '不支持'],
+  ], { photo: 'imu', alt: ['Inertial sensor inside the garment', '衣内惯性传感器特写'] }],
+  ['Connectivity', '通信与连接', [
+    ['Connection', '通信方式', 'Dedicated 2.4 GHz wireless / wired', '专用 2.4 GHz 无线 / 有线'],
+    ['Wireless band', '无线频段', '2400–2483 MHz'],
+    ['Latency', '传输延迟', '20 ms wired / 30 ms wireless', '有线 20 ms / 无线 30 ms'],
+    ['Receiver / cable', '接收器与线缆', 'Dedicated transceiver / USB-C cable', '专用收发器 / USB-C 数据线'],
+    ['PC interface', '电脑接口', 'USB (wireless) / USB-C (wired)', '无线 USB / 有线 USB-C'],
+  ], { photo: 'receiver', alt: ['WEAVE USB transceiver and antenna', 'WEAVE 专用 USB 收发器与天线'] }],
+  ['Power', '电池与充电', [
+    ['Capacity', '电池容量', '1,500 mAh'],
+    ['Battery', '电池', 'Replaceable', '可更换'],
+    ['Operating voltage', '工作电压', '3.8 V'],
+    ['Charging port', '充电接口', 'USB-C'],
+    ['Battery dimensions', '电池尺寸', '48 × 32 × 14 mm'],
+  ], { photo: 'battery', src: 'images/motion-0/weave-spec-battery-studio.webp', alt: ['Replaceable WEAVE battery and power indicator', 'WEAVE 可更换电池与电量指示灯'] }],
+  ['Fabric and care', '面料与保养', [
+    ['Main fabric', '主面料', 'Double-layer nylon mini-jacquard hiking fabric with a fine double-line check', '双层小提花尼龙双线小方格登山布'],
+    ['Composition', '成分', '90% nylon, 10% spandex', '90% 锦纶、10% 氨纶'],
+    ['Fabric weight', '面料克重', '140 g/m²'],
+    ['Finish', '表面处理', 'Water-repellent finish', '防泼水处理'],
+    ['Care', '保养', 'Do not wash', '不可水洗'],
+  ], { photo: 'fabric', alt: ['The weave of the fabric seen against the light', '逆光下的面料纹理与缝线'] }],
+]
+
+const compactLabels = [
+  ['Core', '核心'], ['Sensors', '传感器'], ['Connect', '连接'], ['Power', '电池'], ['Fabric', '面料'],
 ]
 
 export default function MotionZeroSpecs() {
-  const language = useSiteLanguage()
+  const zh = useSiteLanguage() === 'zh'
+  const [current, setCurrent] = useState(0)
+  const tabs = useRef([])
+
+  useEffect(() => {
+    function followSpecLink() {
+      const anchor = location.hash.split('#')[2]
+      const index = groups.findIndex(([, , , image]) => anchor === 'specs-' + image.photo)
+      if (index < 0) return
+      setCurrent(index)
+      document.getElementById('m0-specs')?.scrollIntoView({ behavior: 'instant' })
+    }
+    const frame = requestAnimationFrame(followSpecLink)
+    window.addEventListener('hashchange', followSpecLink)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', followSpecLink)
+    }
+  }, [])
+
+  function onTabKey(event) {
+    const next = {
+      ArrowLeft: (current + groups.length - 1) % groups.length,
+      ArrowRight: (current + 1) % groups.length,
+      Home: 0,
+      End: groups.length - 1,
+    }[event.key]
+    if (next == null) return
+    event.preventDefault()
+    setCurrent(next)
+    tabs.current[next]?.focus({ preventScroll: true })
+  }
+
   return (
-    <section id="m0-specs" className="mzs-section" aria-label={translate("WEAVE specifications")}>
-      <div className="mzs-inner">
-        <h2 className="mzs-title">{translate("Technical specifications")}</h2>
-
-        <div className="mzs-content">
-          <div className="mzs-table">
-            <div className="mzs-rowhead">
-              <span>{language === 'zh' ? '项目' : 'Item'}</span>
-              <span>{language === 'zh' ? '规格' : 'Details'}</span>
-            </div>
-
-            {SPECS.map((row, index) => (
-              <div className="mzs-row" key={row.key}>
-                <span className="mzs-key">{translate(row.key)}</span>
-                <span className="mzs-val">{language === 'zh' ? ZH_SPECS[index] : row.key === 'Communication & Synchronization' ? <>2.4 GHz Wi-Fi / UDP;<br />NTP ≤ 20 ms</> : translate(row.value)}</span>
-              </div>
-            ))}
-            <div className="mzs-row">
-              <span className="mzs-key">{translate("Garment care")}</span>
-              <strong className="mzs-val">{translate("Do not wash")}</strong>
-            </div>
-          </div>
-
-          <figure className="mzs-visual">
-            <OptimizedImage
-              src="images/motion-0/weave-garment-set.png"
-              alt={translate("HumanPlus WEAVE jacket and trousers")}
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
+    <section id="m0-specs" className="mzs-section mzs-browser" aria-labelledby="weave-specs-heading">
+      <header className="mzs-header">
+        <h2 id="weave-specs-heading">{zh ? '技术参数' : 'Technical specifications'}</h2>
+        <div className="mzs-tabs" role="tablist" aria-labelledby="weave-specs-heading" onKeyDown={onTabKey}>
+          {groups.map(([title, cn], index) => (
+            <button key={title} type="button" role="tab" id={'mzs-tab-' + index}
+              ref={node => { tabs.current[index] = node }}
+              aria-controls={'mzs-panel-' + index} aria-selected={current === index}
+              aria-label={zh ? cn : title} tabIndex={current === index ? 0 : -1}
+              onClick={() => setCurrent(index)}>
+              <span className="mzs-full">{zh ? cn : title}</span>
+              <span className="mzs-short">{compactLabels[index][zh ? 1 : 0]}</span>
+            </button>
+          ))}
         </div>
+      </header>
+      <div className="mzs-panels">
+        {groups.map(([title, , rows, { photo, src, alt }], index) => (
+          <div key={title} className="mzs-panel" role="tabpanel" id={'mzs-panel-' + index}
+            aria-labelledby={'mzs-tab-' + index} aria-hidden={current !== index}
+            tabIndex={current === index ? 0 : -1}>
+            <div className={`mzs-photo mzs-photo-${photo}`}>
+              <img src={src ?? `images/motion-0/weave-spec-${photo}.webp`}
+                alt={alt[zh ? 1 : 0]} loading="lazy" />
+            </div>
+            <dl className="mzs-grid" data-count={rows.length}>
+              {rows.map(([label, labelZh, value, valueZh = value]) => (
+                <div key={label}>
+                  <dt>{zh ? labelZh : label}</dt>
+                  <dd>{zh ? valueZh : value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </div>
     </section>
   )

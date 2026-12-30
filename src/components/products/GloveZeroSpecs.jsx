@@ -117,7 +117,7 @@ export function GloveZeroAccuracy() {
     >
       <div className="g0-panel-inner mx-auto w-full max-w-6xl px-6 py-20 lg:px-10">
         <Reveal>
-          <SectionLabel>{translate("Glove-0 · 6-IMU Version")}</SectionLabel>
+          <SectionLabel>{translate("GLOVE-0 (6-IMU Version)")}</SectionLabel>
         </Reveal>
         <Reveal delay={1}>
           <h2 className="mt-4 max-w-3xl text-[clamp(1.35rem,2.9vw,2.25rem)] font-semibold leading-[1.1] tracking-tight text-ink">{translate("6-IMU Hand Pose Reconstruction Accuracy")}</h2>

@@ -1,45 +1,450 @@
-.weave-page { background: #fafafa; color: #202124; padding-top: 72px; }
-.weave-screen { width: 100%; min-height: calc(100svh - 72px); padding: 48px 8vw; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7vw; scroll-margin-top: 72px; overflow: hidden; }
-.weave-screen h1 { font-size: clamp(66px, 8vw, 130px); line-height: 1; --product-name-spacing: -.008em; font-weight: 650; margin: 0 0 24px; }
-.weave-screen h2 { font-size: clamp(32px, 4vw, 64px); line-height: 1.12; letter-spacing: -.045em; font-weight: 600; margin: 0; }
-.weave-screen p { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.75; max-width: 500px; margin: 24px 0 0; color: #76797e; }
-.weave-screen a { display: inline-block; margin-top: 30px; padding: 13px 24px; border-radius: 99px; background: #202124; color: #fff; font-size: 14px; }
-.weave-art { display: grid; place-items: center; height: min(68svh, 650px); min-width: 0; }
-.weave-art img { width: 100%; height: 100%; object-fit: contain; }
-.weave-launch { background: radial-gradient(ellipse at 75% 60%, #dfe2e6, transparent 60%), linear-gradient(135deg,#fff,#f3f4f5); }
-.weave-teleoperation { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 5vw; background: #fff; }
-.weave-film { width: 100%; min-width: 0; margin: 0; overflow: hidden; border-radius: 18px; background: transparent; }
-.weave-film video { display: block; width: 100%; height:auto; object-fit: contain; }
-.weave-sensors { background: #fff; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.weave-sensors .weave-art { height: min(72svh, calc(100svh - 180px), 720px); min-height: 0; }
-.weave-sensors .weave-art img { display: block; width: 100%; height: 100%; max-height: min(72svh, calc(100svh - 180px), 720px); min-height: 0; object-fit: contain; }
-.weave-battery { background: #f1f2f4; color: #202124; }
-.weave-battery p { color: #76797e; }
-.weave-battery .weave-art img { max-height: 55svh; }
-.weave-number { display: block; font-size: clamp(74px, 10vw, 150px); font-weight: 600; line-height: 1.05; letter-spacing: -.06em; margin-bottom: 24px; }
-.weave-number small { font-size: .3em; letter-spacing: -.02em; }
-.weave-accuracy { background: #fff; }
-.weave-pair { min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
-.weave-pair img { width: 100%; max-height: 58svh; object-fit: contain; border-radius: 12px; }
-.weave-care { background: #fff; }
-.weave-care .weave-art img { max-height: min(68svh,650px); }
-.weave-capabilities { grid-template-columns: 1fr; align-content: center; gap: 54px; background: #fff; text-align: center; }
-.weave-capabilities-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.weave-capabilities-grid svg { width: 36px; height: 36px; color: #9299a1; stroke-width: 1.5; margin-bottom: 22px; }
-.weave-capabilities-grid h3 { font-size: clamp(20px, 2vw, 27px); line-height: 1.3; font-weight: 600; letter-spacing: -.025em; margin: 0; }
-.weave-capabilities-grid p { font-size: 16px; margin-top: 18px; }
-.weave-capabilities-grid > div { display: grid; grid-template-rows: 42px minmax(2.6em, auto) auto; align-content: start; row-gap: 22px; }
-.weave-capability-marker { display: flex; justify-content: center; align-items: center; height: 42px; color: #9299a1; }
-.weave-capabilities-grid .weave-capability-marker svg { width: 32px; height: 32px; margin: 0; flex-shrink: 0; color: #909295; }
-.weave-capability-marker span { font-size: 36px; line-height: 1; font-weight: 600; letter-spacing: -.04em; }
-.weave-capabilities-grid h3 { min-height: 2.6em; }
-.weave-capabilities-grid p { margin-top: 0; }
-.weave-capabilities > .reveal h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 650; letter-spacing: -.035em; }
-.weave-capabilities-grid h3 { font-size: 22px; }
-.weave-capabilities-grid p { font-size: 14px; line-height: 1.8; color: #707075; }
-@media(max-width:767px) { .weave-capabilities-grid > div { grid-template-rows: 42px auto auto; row-gap: 16px; }.weave-capabilities-grid h3 { min-height: 0; } }
-@media(max-width:767px) { .weave-capabilities-grid { grid-template-columns: 1fr; gap: 30px; }.weave-capabilities-grid svg { margin-bottom: 12px; } }
-.weave-page .mzpt-section,.weave-page .mzs-section { min-height: calc(100svh - 72px); scroll-margin-top: 72px; }
-@media(max-width:767px) { .weave-screen { grid-template-columns: 1fr; padding: 42px 7vw; gap: 32px; }.weave-art { height: 42svh; }.weave-number { font-size: 88px; }.weave-battery .weave-art { order: 2; }.weave-care .weave-pair { order: 2; }.weave-film { width: 100%; } }
-.weave-teleoperation { background: #fff; }
-@media(max-width:767px) { .weave-sensors { grid-template-columns: minmax(0, 1fr); }.weave-sensors .weave-art { height: 48svh; }.weave-sensors .weave-art img { height: 100%; max-height: 48svh; } }
+.weave-page {
+  --wv-nav: 72px;
+  --wv-stage: calc(100svh - var(--wv-nav));
+  --wv-padding: 5vw;
+  --wv-space: clamp(72px, 8vw, 168px);
+  --wv-ink: #131519;
+  --wv-grey: #eff1f3;
+  --wv-text: #565c65;
+  --wv-rule: 1px solid #d8dce1;
+  --wv-ease: cubic-bezier(.22, .61, .36, 1);
+  padding-top: var(--wv-nav);
+  color: var(--wv-ink);
+  background: white;
+}
+.weave-page, .weave-page * {
+  font-family: 'Inter Variable', Inter, 'Source Han Sans SC', sans-serif !important;
+}
+.weave-page :is(h1, h2, h3) {
+  margin: 0;
+  font-weight: 560 !important;
+  line-height: 1.03;
+  letter-spacing: -.055em !important;
+  text-wrap: balance;
+}
+.weave-page h2 { font-size: clamp(30px, min(4vw, 7.6svh), 74px); }
+.weave-page :is(.weave-copy,.weave-studio) p {
+  margin: 24px 0 0;
+  max-width: 40ch;
+  font-size: clamp(17px, 1.36vw, 24px);
+  color: var(--wv-text);
+  letter-spacing: -.014em;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.weave-page :is(button, a, summary):focus-visible { outline: 3px solid #0055ed; outline-offset: 4px; }
+.weave-page img { display: block; }
+.weave-page > section { scroll-margin-top: 0; }
+.weave-page > :is(.weave-light,.weave-fabric) { scroll-margin-top: calc(var(--wv-nav) - 5rem); }
+.weave-page > #weave-studio { scroll-margin-top: calc(var(--wv-nav) - 5rem - var(--wv-space) + 32px); }
+
+/* The transparent pair extends past the fold, like a cropped studio portrait. */
+.weave-cover {
+  display: grid;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(500px, 100svh - var(--wv-nav), 66vw);
+  padding: 64px var(--wv-padding);
+  background: linear-gradient(105deg, #f4f5f6 8%, #ebedf0 54%, #dce0e4);
+}
+.weave-cover > img {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: -10vw;
+  width: 74vw;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+.weave-intro { width: fit-content; }
+.weave-intro h1 {
+  margin: 0 0 1.9vw -.045em;
+  font-size: 11.65vw;
+  font-weight: 600 !important;
+  letter-spacing: -.04em !important;
+  line-height: .9;
+}
+.weave-intro p {
+  font-weight: 500;
+  font-size: clamp(23px, 2.58vw, 52px);
+  letter-spacing: -.045em;
+  line-height: 1.17;
+}
+.weave-intro .weave-themes {
+  margin-top: .6em;
+  color: var(--wv-text);
+  font-size: clamp(16px, 1.5vw, 28px);
+  font-weight: 450;
+  letter-spacing: 0;
+}
+.weave-page:lang(zh) .weave-intro .weave-themes { letter-spacing: .36em; }
+.weave-intro:lang(en) .weave-themes { word-spacing: .42em; }
+.weave-intro-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2vw, 36px);
+  margin-top: clamp(30px, 3.3vw, 62px);
+}
+.weave-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: clamp(15px, 1.06vw, 18px);
+  font-weight: 520;
+  letter-spacing: -.018em;
+  border-radius: 100px;
+  padding: .9em 1.55em;
+  background: var(--wv-ink);
+  color: #fff;
+}
+/* Keep the three figures with the lightness story at every breakpoint. */
+.weave-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+}
+.weave-facts div { display: flex; flex-direction: column-reverse; gap: clamp(6px, 1.1svh, 12px); }
+.weave-facts dt { font-size: clamp(14px, min(1.18vw, 2.4svh), 18px); line-height: 1.4; color: var(--wv-text); }
+.weave-facts dd {
+  font-size: clamp(36px, min(4.1vw, 7.4svh), 76px);
+  font-weight: 540;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+.weave-facts dd span { font-size: .49em; letter-spacing: -.025em; }
+
+.weave-fabric-media {
+  color: white;
+  background: var(--wv-ink);
+}
+.weave-texture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.weave-fabric-controls {
+  position: absolute;
+  bottom: 18px;
+  right: 3%;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+.weave-fabric-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffffa6;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #16181c80;
+}
+.weave-fabric-seek {
+  position: absolute;
+  inset: auto 4% 4px;
+  margin: 0;
+  width: 92%;
+  height: 20px;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(to right, #fff var(--progress), #70747a66 var(--progress)) center / 100% 3px no-repeat;
+}
+.weave-fabric-seek::-webkit-slider-thumb { appearance: none; width: 1px; }
+.weave-fabric-seek::-moz-range-thumb { opacity: 0; width: 1px; }
+.weave-fabric-seek:is(:hover,:focus-visible) { background-size: 100% 6px; outline-offset: -2px; }
+.weave-fabric-media[data-idle="true"]:not(:has(:focus-visible)) :is(.weave-fabric-controls,.weave-fabric-seek) {
+  opacity: 0;
+  pointer-events: none;
+}
+.weave-page .weave-fabric-controls button:focus-visible { outline-color: white; }
+
+.weave-motion {
+  padding: clamp(48px, 5vw, 112px) var(--wv-padding);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 7vw;
+}
+.weave-motion img {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: min(100%, 76svh);
+  height: auto;
+  filter: brightness(1.018);
+}
+.weave-page .weave-motion p { max-width: 34ch; }
+
+/* A full viewport below the fixed navigation, with a bounded 16:9 film on each side. */
+.weave-light, .weave-fabric {
+  min-height: var(--wv-stage);
+  min-height: calc(100dvh - var(--wv-nav));
+  padding-inline: max(var(--wv-padding), (100% - 1512px) / 2);
+  padding-block: clamp(28px, 6svh, 90px);
+  column-gap: min(7vw, 118px);
+  row-gap: clamp(32px, 8svh, 100px);
+  align-content: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.weave-fabric { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.weave-media {
+  position: relative;
+  min-width: 0;
+  justify-self: center;
+  width: min(100%, 760px, var(--wv-stage) * 1.05);
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(12px, 1.4vw, 24px);
+}
+.weave-light-media { grid-area: 1 / 1; background: #f9f9f9; }
+.weave-light-film { width: 100%; }
+.weave-media video { scroll-margin-block: 0 12px; }
+.weave-page :is(.weave-light,.weave-fabric) p { text-wrap: balance; }
+.weave-watch {
+  min-height: 44px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 530;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  align-items: end;
+  padding: 0 4% 4%;
+  -webkit-touch-callout: none;
+}
+.weave-watch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 13px 7px 8px;
+  color: var(--wv-ink);
+  background: #ffffffed;
+  border-radius: 50px;
+}
+.weave-watch-icon {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid;
+  display: grid;
+  place-items: center;
+  padding-left: 2px;
+}
+
+/* Each image has its own crop so the garment fills the same stage. */
+.weave-fit {
+  padding: clamp(48px, 6vw, 112px) var(--wv-padding);
+  background: var(--wv-grey);
+  display: grid;
+  grid-template-columns: 1fr 1.28fr;
+  grid-template-rows: 1fr .65fr;
+  column-gap: 4vw;
+  align-items: center;
+}
+.weave-fit .weave-copy { align-self: end; }
+.weave-page .weave-fit p { max-width: 32ch; }
+.weave-views {
+  grid-area: 1 / 2 / 3;
+  position: relative;
+  aspect-ratio: 1.18;
+  overflow: hidden;
+  isolation: isolate;
+}
+.weave-views img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+}
+.weave-views img:first-child { object-fit: contain; }
+.weave-views img:nth-child(2) { object-position: center top; }
+.weave-views img[aria-hidden="true"] { opacity: 0; }
+.weave-select {
+  display: flex;
+  align-self: start;
+  gap: clamp(18px, 2vw, 44px);
+  margin-top: clamp(24px, 3vw, 60px);
+}
+.weave-select button {
+  position: relative;
+  min-height: 46px;
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 510;
+  color: var(--wv-text);
+  white-space: nowrap;
+}
+.weave-select button[aria-pressed="true"] { color: var(--wv-ink); }
+.weave-select button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.weave-select button[aria-pressed="true"]::after { transform: scaleX(1); }
+
+/* Keep the calibration pose in view while reading the Studio steps. */
+.weave-studio {
+  --step-inset: clamp(36px, 3vw, 56px);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: start;
+  gap: 7vw;
+  margin: 0 var(--wv-padding);
+  padding-block: var(--wv-space);
+}
+.weave-studio-photo {
+  position: sticky;
+  top: calc(var(--wv-nav) + 4vw);
+  height: min(46vw, 100svh - var(--wv-nav) - 8vw);
+  background: linear-gradient(150deg, #f7f8f9, var(--wv-grey));
+}
+.weave-studio-photo img { width: 100%; height: 100%; object-fit: contain; }
+.weave-page .weave-studio h2 { font-size: clamp(34px, 3.95vw, 88px); }
+.weave-studio ol {
+  display: grid;
+  gap: clamp(28px, 2.5vw, 48px);
+  margin-top: clamp(34px, 3.5vw, 62px);
+  counter-reset: studio-step;
+}
+.weave-studio li {
+  counter-increment: studio-step;
+  position: relative;
+  padding-left: var(--step-inset);
+}
+.weave-studio li::before {
+  content: counter(studio-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  font-size: clamp(14px, 1.18vw, 21px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+  line-height: clamp(24px, 2.2vw, 41px);
+  color: #85888d;
+}
+.weave-studio h3 {
+  font-size: clamp(20px, 1.84vw, 34px);
+  letter-spacing: -.035em !important;
+  line-height: 1.2;
+}
+.weave-page .weave-studio p { font-size: clamp(16px, 1.15vw, 21px); margin-top: .55em; max-width: 49ch; }
+.weave-studio small { display: block; margin: 24px 0 0 var(--step-inset); font-size: clamp(12px, .94vw, 16px); line-height: 1.5; color: #6b7077; }
+.weave-studio-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:12px 0 0 var(--step-inset); color:#004edc; font-weight:550; }
+.weave-studio-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.weave-page:lang(zh-CN) :is(h2,h3) { letter-spacing: -.025em !important; line-height: 1.22; }
+.weave-page:lang(zh-CN) .weave-intro p { line-height: 1.4; letter-spacing: -.02em; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .weave-fit { grid-template-rows: auto auto; padding-block: 72px; }
+  .weave-select { gap: 16px; }
+  .weave-studio { gap: 4vw; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 930px) {
+  .weave-page { --wv-nav: 64px; }
+}
+@media (max-height: 540px) and (orientation: landscape) and (max-width: 930px) {
+  .weave-page { --wv-nav: 52px; }
+}
+@media (max-width: 767px) {
+  .weave-page {
+    --wv-padding: max(5vw, 20px);
+  }
+  .weave-page h2 { font-size: clamp(34px, 9vw, 54px); }
+  .weave-page :is(.weave-copy,.weave-studio) p { font-size: 16px; margin-top: 16px; }
+  .weave-cover {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    min-height: 0;
+    padding: clamp(40px, 6svh, 62px) 0 0;
+    background: linear-gradient(165deg,#f6f7f8 8%, #e0e3e7);
+  }
+  .weave-intro h1 { font-size: min(22vw, 130px); margin: 0 0 18px; }
+  .weave-intro p { font-size: clamp(20px, 5.5vw, 30px); }
+  .weave-intro-actions { margin-top: 23px; justify-content: center; }
+  .weave-contact { padding: 10px 17px; font-size: 14px; min-height: 44px; gap: 5px; }
+  .weave-cover > img {
+    position: static;
+    width: min(129vw, 1040px);
+    height: clamp(77vw, 100svh - 372px, 117vw);
+    object-fit: cover;
+    object-position: top center;
+  }
+  .weave-facts { margin-inline: -10px; }
+  .weave-facts dt { font-size: clamp(11px, 3vw, 15px); }
+  .weave-facts dd { font-size: clamp(30px, min(9vw, 8svh), 46px); }
+  .weave-fabric-controls { bottom: 18px; gap: 0; }
+  .weave-fabric-controls button {
+    width: 44px;
+    height: 44px;
+    border: 5px solid transparent;
+    background-clip: padding-box;
+  }
+  .weave-motion { grid-template-columns: 1fr; gap: 32px; }
+  .weave-motion img { grid-area: auto; }
+  .weave-page .weave-motion p { max-width: 40ch; }
+  .weave-fit { display: block; }
+  .weave-views { margin-top: 32px; aspect-ratio: 1.25; }
+  .weave-select { margin-top: 14px; justify-content: center; gap: clamp(16px, 5vw, 36px); }
+  .weave-select button { font-size: clamp(13px, 3.6vw, 16px); }
+  .weave-studio { display: block; }
+  .weave-studio-photo { position: static; height: 78vw; margin-bottom: 36px; }
+  .weave-page .weave-studio p { margin-top: 8px; }
+}
+@media (max-width: 767px) and (min-height: 541px), (max-width: 930px) and (orientation: portrait) {
+  .weave-light, .weave-fabric {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(28px, 5svh, 54px);
+    justify-items: center;
+  }
+  .weave-page :is(.weave-light,.weave-fabric) .weave-copy { text-align: center; }
+  .weave-page :is(.weave-light,.weave-fabric) p { margin-inline: auto; }
+  .weave-light-media { grid-area: auto; }
+  .weave-facts { justify-self: stretch; margin-top: 2svh; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .weave-light, .weave-fabric { padding-block: 16px; gap: 4svh 4vw; }
+  .weave-light { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .weave-fabric { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .weave-page :is(.weave-light,.weave-fabric) h2 { font-size: clamp(23px, 4vw, 34px); }
+  .weave-page :is(.weave-light,.weave-fabric) p { font-size: 14px; margin-top: 12px; }
+}
+@media (hover: hover) {
+  .weave-watch:hover .weave-watch-icon { color: white; background: var(--wv-ink); border-color: var(--wv-ink); }
+  .weave-contact:hover { background: #31343a; }
+  .weave-contact:hover svg { transform: translate(2px, -2px); }
+  .weave-select button:hover { color: var(--wv-ink); }
+  .weave-fabric .weave-fabric-controls button:hover { background: #16181cbe; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weave-fabric-controls, .weave-fabric-seek { transition: opacity .2s ease; }
+  .weave-contact, .weave-watch span, .weave-fabric button, .weave-select button { transition: color .2s, background-color .2s; }
+  .weave-contact svg, .weave-select button::after { transition: transform .28s var(--wv-ease); }
+  .weave-views img { transition: opacity .38s ease, transform .6s var(--wv-ease); }
+  .weave-views img[aria-hidden="true"] { transform: scale(.98); }
+  @supports (animation-timeline: view()) {
+    .weave-motion img {
+      animation: weave-unfold both var(--wv-ease);
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+@keyframes weave-unfold {
+  from { opacity: .4; transform: translateY(8%); }
+  to { opacity: 1; transform: none; }
+}

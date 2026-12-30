@@ -1,0 +1,24 @@
+.weave-film {
+  display: block;
+  scroll-margin-block: var(--wv-nav, 0px) 12px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: clamp(12px, 1.4vw, 24px);
+  overflow: hidden;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.weave-film::-webkit-media-controls-download-button { display: none; }
+.weave-film:fullscreen {
+  position: static;
+  transform: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: black;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weave-film { animation: weave-film-in .22s ease-out; }
+}
+@keyframes weave-film-in { from { opacity: 0; } }

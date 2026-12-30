@@ -4,7 +4,7 @@ import { toHref } from '../../hooks/useHashRoute'
 import './ProductsSection.css'
 
 const showcase = [
-  { id: 'weave', name: 'WEAVE', category: 'Garment-based Motion Capture', description: 'Garment-based full-body motion capture', href: '/hardware/motion-0', image: 'images/motion-0/weave-garment-set.png', alt: 'WEAVE motion capture jacket and trousers' },
+  { id: 'weave', name: 'WEAVE', category: 'Garment-based Motion Capture', description: 'Full-body motion capture suit with 10 IMUs', href: '/hardware/motion-0', image: 'images/motion-0/weave-suit-final.webp', alt: 'WEAVE motion capture jacket and trousers' },
   { id: 'pulse', name: 'LINK', category: 'Strap-based Motion Capture', description: 'Strap-based full-body motion capture', href: '/hardware/motion-strap', image: 'images/products/pulse-strap-new.png', alt: 'LINK wearable motion capture sensor and strap' },
 ]
 

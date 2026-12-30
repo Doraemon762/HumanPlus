@@ -12,8 +12,8 @@ const specifications = [
   ['Wireless communication', 'wifi', ['2.4 GHz Wi-Fi', 'Real-time data transmission over UDP'], ['2.4 GHz Wi-Fi', 'Real-time data transmission over UDP']],
   ['Time synchronization', 'sync', ['≤ 20 ms', 'NTP synchronization'], ['≤ 20 ms', 'NTP synchronization']],
   ['Operating range', 'range', ['20 m', 'Indoor operating range'], ['20 m', 'Indoor operating range']],
-  ['Power & battery life', 'battery', ['≥ 2.5 hours', 'Battery life at 30 Hz · 3.7 V'], ['≥ 2 hours', 'Battery life at 30 Hz · 3.7 V']],
-  ['Module dimensions', 'size', ['33 × 30 mm', 'Back of hand', 'Fingertip: 9 × 12 mm'], ['33 × 30 mm', 'Back of hand', 'Fingertip: 9 × 12 mm', 'Interfinger: 10 × 14 mm']],
+  ['Power & battery life', 'battery', ['≥ 2.5 hours', 'Battery life at 30 Hz and 3.7 V'], ['≥ 2 hours', 'Battery life at 30 Hz and 3.7 V']],
+  ['Module dimensions', 'size', ['33 × 30 mm', 'Back of hand, fingertip: 9 × 12 mm'], ['33 × 30 mm', 'Back of hand, fingertip: 9 × 12 mm, interfinger: 10 × 14 mm']],
 ]
 const capabilities = [
   ['Standardized data output', 'UDP packets include global timestamps, device IDs, sequence numbers and node poses. The protocol is transparent, with a customizable data format.', 'data'],
@@ -59,7 +59,7 @@ export default function GlovePage() {
         <h2>{translate(count === 11 ? 'GLOVE PRO' : 'GLOVE')}</h2><p className="glove-config-label">{translate(count)}{translate("-IMU configuration")}</p><a className="glove-order" href="#/contact">{translate("Contact Us ↗")}</a>
       </Reveal>)}</div>
 
-      <div className="glove-feature-comparison">{specifications.map(([label, icon, ...values]) => <div className="glove-feature-row" key={label}>{values.map(([value, ...details], index) => <div className="glove-spec-item" key={index} aria-label={translate(`${versions[index]}-IMU ${label}`)}><Icon type={icon}/><h3>{translate(value)}</h3><p className="glove-spec-detail">{translate(details.join(' · '))}</p></div>)}</div>)}</div>
+      <div className="glove-feature-comparison">{specifications.map(([label, icon, ...values]) => <div className="glove-feature-row" key={label}>{values.map(([value, detail], index) => <div className="glove-spec-item" key={index} aria-label={translate(`${versions[index]}-IMU ${label}`)}><Icon type={icon}/><h3>{translate(value)}</h3><p className="glove-spec-detail">{translate(detail)}</p></div>)}</div>)}</div>
     </section>
     </div>
     <section className="glove-capabilities" aria-labelledby="glove-capabilities-title"><h2 id="glove-capabilities-title">{translate("Core capabilities")}</h2><div className="glove-capabilities-grid">{capabilities.map(([title, body, icon], index) => <Reveal key={title}><Icon type={icon}/><h3>{translate(title)}</h3><p>{translate(body)}</p></Reveal>)}</div></section>

@@ -1,6 +1,7 @@
 import {translate, useSiteLanguage} from '../../i18n'
 import OptimizedImage from '../ui/OptimizedImage'
 import { useState } from 'react'
+import { Download } from 'lucide-react'
 import { nav, site } from '../../data/site'
 
 /* Brand icons — single-color simple-icons paths, forced white via
@@ -135,18 +136,21 @@ export default function Footer() {
           ))}
           </div>
 
-        <div className="mt-12 border-t border-white/20 pt-7">
-          <a href="/downloads/" className="mb-3 inline-block text-sm text-white/80 underline hover:text-white">
-            {translate("Software downloads")} · 软件下载
-          </a>
-          <p className="text-xs tracking-wide text-white/48 sm:text-sm">{translate("© 2026 ")}{translate(site.nameEn)}{translate(". All rights reserved.")}</p>
-          <a
-            href={site.icp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block whitespace-nowrap text-xs leading-relaxed text-white/70 no-underline hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-sm"
-          >
-            {site.icp.number}
+        <div className="mt-12 flex flex-wrap items-end justify-between gap-x-5 gap-y-2 border-t border-white/20 pt-7">
+          <div>
+            <p className="text-xs tracking-wide text-white/48 sm:text-sm">{translate("© 2026 ")}{translate(site.nameEn)}{translate(". All rights reserved.")}</p>
+            <a
+              href={site.icp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block whitespace-nowrap text-xs leading-relaxed text-white/70 no-underline hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-sm"
+            >
+              {site.icp.number}
+            </a>
+          </div>
+          <a href="#/studio" className="ml-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-sm text-white/70 no-underline transition-colors hover:text-white focus-visible:text-white">
+            <Download size={16} strokeWidth={1.7} aria-hidden="true" />
+            <span className="footer-text-link">{translate("Download Studio")}</span>
           </a>
         </div>
       </div>

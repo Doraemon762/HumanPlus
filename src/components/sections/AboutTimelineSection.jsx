@@ -171,7 +171,7 @@ function ProjectRow({ project, projectRef, stackIndex }) {
       <span className="about-timeline-project-copy">
         <strong>{translate(project.title)}</strong>
         <span className="about-timeline-project-meta">
-          <b>{translate(project.year)}{translate(" · ")}{translate(project.venue.replace(new RegExp(`\\s*${project.year}`, 'g'), '').trim())}</b>
+          <b>{translate(project.year)}{'\u2002'}{translate(project.venue.replace(new RegExp(`\\s*${project.year}`, 'g'), '').trim())}</b>
         </span>
       </span>
       <span className="about-timeline-project-links">

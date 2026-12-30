@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { checkMedia, retiredMediaPlugin } from './scripts/retired-media.mjs'
 
 // base: './' keeps the build portable — works both at a domain root and
 // under a project sub-path (same rule the HumanPlus-1000 site was built on).
@@ -14,15 +15,30 @@ const PUBLIC_DIR = path.resolve(__dirname, 'public')
 // - robotics-laundry.mp4.bak : 32MB stale backup, referenced nowhere (safe-delete
 //   driver on this machine refuses to delete large files, so we simply stop
 //   copying it into dist instead of fighting the OS lock).
-// Reserved素材 (public/videos/motion-0/*) are kept in the build for now because
-// the MotionZero Story page is written but not yet wired — revisit if you want a
-// slimmer prod bundle.
 const EXCLUDE = new Set(['videos/robotics/robotics-laundry.mp4.bak',
+  // Superseded silent footage and earlier garment mockups.
+  'videos/motion-0/weave-preview.mp4',
+  'videos/motion-0/weave-film.mp4',
+  'videos/motion-0/weave-light-en.mp4',
+  'images/motion-0/weave-spec-battery.webp',
+  'images/motion-0/weave-spec-set.webp',
+  'images/motion-0/weave-stride-studio.webp',
+  'images/motion-0/weave-lunge.webp',
+  'images/motion-0/weave-lunge-soft.webp',
+  'images/motion-0/weave-sprint.webp',
+  'images/motion-0/weave-stride-vi.webp',
+  'images/motion-0/weave-set-brand.webp',
   'media/research-20261013/lip-2024.mp4',
   'media/research-20261013/tic-2025.mp4',
   'media/research-20261013/fip-2025.mp4',
   'media/research-20261013/clotho-2026.mp4',
   'media/research-20261013/label-smoothing-2026.mp4',
+])
+
+// Keep old direct links and video fallbacks working without shipping the large masters.
+const playbackCopies = new Map([
+  ['videos/motion-0/stability-test-20261022.mp4', 'media/optimized-current/stability-test-20261022.desktop.mp4'],
+  ['images/products/pulse-demo.mp4', 'media/optimized-current/pulse-demo.desktop.mp4'],
 ])
 
 function copyPublicExcept(outDir) {
@@ -36,9 +52,10 @@ function copyPublicExcept(outDir) {
       }
       const rel = path.relative(PUBLIC_DIR, src).split(path.sep).join('/')
       if (EXCLUDE.has(rel)) continue
+      checkMedia(src)
       const dest = path.join(outDir, rel)
       fs.mkdirSync(path.dirname(dest), { recursive: true })
-      fs.copyFileSync(src, dest)
+      fs.copyFileSync(playbackCopies.has(rel) ? path.join(PUBLIC_DIR, playbackCopies.get(rel)) : src, dest)
     }
   }
   walk(PUBLIC_DIR)
@@ -62,7 +79,7 @@ const copyPublicPlugin = {
 }
 
 export default defineConfig(({ command }) => ({
-  plugins: [react(), copyPublicPlugin],
+  plugins: [react(), retiredMediaPlugin(PUBLIC_DIR), copyPublicPlugin],
   // Serve public/ normally in dev; on build we copy it ourselves (selectively).
   publicDir: command === 'build' ? false : 'public',
   base: './',

@@ -11,11 +11,20 @@
     <title>HumanPlus</title>
     <!-- Fonts are served locally; no render-blocking third-party connection. -->
     <script>
-      if (location.pathname.replace(/\/$/, '') !== '/catalog' && ['', '#', '#/'].includes(location.hash)) {
+      const isHome = location.pathname.replace(/\/$/, '') !== '/catalog' &&
+        (['', '#', '#/'].includes(location.hash) || location.hash.startsWith('#/#'))
+      if (isHome) {
+        // Handle reload before the router follows a saved section or the browser restores the scroll.
+        history.scrollRestoration = 'manual'
+        if (location.hash.startsWith('#/#') && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+          history.replaceState(history.state, '', '#/')
+        }
+      }
+      if (isHome && !location.hash.startsWith('#/#')) {
         const poster = document.createElement('link')
         poster.rel = 'preload'
         poster.as = 'image'
-        poster.href = './videos/home/hero-laundry-poster.jpg'
+        poster.href = './images/motion-0/weave-lunge-studio.webp'
         poster.fetchPriority = 'high'
         document.head.append(poster)
       }

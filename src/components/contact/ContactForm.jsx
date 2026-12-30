@@ -21,6 +21,21 @@ const QUANTITY_OPTIONS = ['1–10', '10–50', '50–100', '100+', 'Not sure yet
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+function inquiryDraft(form) {
+  const subject = `${translate(form.inquiry)} — ${translate(form.interestedIn)}`
+  const details = [
+    ['Full Name', form.fullName],
+    ['Work Email', form.workEmail],
+    ['Company / Institution', form.company],
+    ['Country / Region', form.country],
+    ['Estimated Quantity', form.inquiry === 'Product & Purchase' ? translate(form.estimatedQuantity) : ''],
+  ]
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${translate(label)}: ${value.trim()}`)
+  const body = [form.projectDetails.trim(), '', ...details].join('\n').replace(/\r?\n/g, '\r\n')
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
 function Field({ label, required, error, children }) {
   useSiteLanguage()
   return (
@@ -102,7 +117,11 @@ export default function ContactForm() {
     setErrors(e)
     if (Object.keys(e).length) return
 
-    if (!IS_CONFIGURED || status === 'sending') return
+    if (status === 'sending') return
+    if (!IS_CONFIGURED) {
+      window.location.href = inquiryDraft(form)
+      return
+    }
     setStatus('sending')
     const payload = {
       access_key: ACCESS_KEY,
@@ -187,12 +206,6 @@ export default function ContactForm() {
       {status === 'error' && (
         <div className="mb-8 rounded-xl border border-[#b42318]/30 bg-[#b42318]/5 px-4 py-3 text-sm text-[#b42318]">{translate("Something went wrong. Please try again.")}</div>
       )}
-      {!IS_CONFIGURED && (
-        <p role="status" className="mb-8 text-sm text-ink/70">
-          {translate("This form is unavailable. Please email us at")} <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-      )}
-
       {/* ── Contact Details ── */}
       <div className="contact-details-group">
         <h3 className="text-base font-semibold tracking-tight text-ink/85">{translate("Contact details")}</h3>
@@ -289,10 +302,10 @@ export default function ContactForm() {
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={sending || !IS_CONFIGURED}
+          disabled={sending}
           className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-1 focus-visible:ring-brandLine"
         >
-          {translate(sending ? 'Sending…' : 'Submit Inquiry')}
+          {translate(!IS_CONFIGURED ? 'Open email draft' : sending ? 'Sending…' : 'Submit Inquiry')}
           {!sending && (
             <span
               aria-hidden="true"

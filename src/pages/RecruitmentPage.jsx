@@ -37,7 +37,7 @@ export default function RecruitmentPage() {
 
   return (
     <>
-    <section className="careers-editorial flex min-h-screen flex-col items-center justify-center bg-paper px-6 pt-24 pb-16 lg:px-10">
+    <section className="careers-editorial flex flex-col items-center justify-center px-6 lg:px-10">
       <div className="careers-editorial-inner w-full max-w-[720px] text-center">
         {/* Title — large, bold, plain (no stroke / shadow / effect). */}
         <Reveal
@@ -58,7 +58,7 @@ export default function RecruitmentPage() {
           onClick={copyEmail}
           delay={2}
           aria-label={translate(copied ? 'Email address copied' : 'Copy email address')}
-          className="mt-12 inline-flex min-w-[19.5rem] max-w-full items-center justify-center rounded-full bg-brand px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          className="inline-flex items-center justify-center rounded-full bg-brand px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
           {translate(copied ? 'Copied!' : site.email)}
         </Reveal>

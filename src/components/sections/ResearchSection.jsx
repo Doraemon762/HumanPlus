@@ -40,7 +40,7 @@ function PaperDialog({ paper, onClose }) {
       const bounds = event.currentTarget.getBoundingClientRect()
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose()
     }}>
-      <div className="paper-dialog-toolbar"><button className="paper-round-button paper-dialog-close" onClick={onClose} aria-label={translate("Close paper details")} title={translate("Close")}><X size={23} strokeWidth={3} /></button></div>
+      <div className="paper-dialog-toolbar"><button className="paper-round-button paper-dialog-close" onClick={onClose} aria-label={translate("Close paper details")} title={translate("Close")}><X size={18} strokeWidth={2.5} /></button></div>
       <div className="paper-dialog-content">
         <div className="paper-dialog-venue"><Venue paper={paper} /></div>
         <h2 id="paper-dialog-title">{translate(paper.title)}</h2>
@@ -80,7 +80,7 @@ export default function ResearchSection() {
   }
 
   return <section id="research" className="home-paper-section" aria-labelledby="home-paper-title">
-    <header className="home-paper-heading"><h2 id="home-paper-title">{translate("Research")}</h2><a href="#/research#research-2019"><span className="link-underline-text">{translate("Explore our research ")}</span><ChevronRight size={18} aria-hidden="true" /></a></header>
+    <header className="home-paper-heading"><h2 id="home-paper-title">{translate("Research")}</h2><a href="#/research"><span className="link-underline-text">{translate("Explore our research ")}</span><ChevronRight size={18} aria-hidden="true" /></a></header>
     <div className="home-paper-track" ref={trackRef} aria-label={translate("Featured research papers")} tabIndex={0} onKeyDown={(event) => {
       if (event.target !== event.currentTarget || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
       event.preventDefault()
@@ -89,7 +89,7 @@ export default function ResearchSection() {
       {papers.map(paper => <article className="paper-card" key={paper.id}>
         <div className="paper-card-copy"><div className="paper-card-venue"><Venue paper={paper} /></div><h3>{translate(paper.title)}</h3>{paper.description && <p className="paper-card-description">{translate(paper.description)}</p>}</div>
         <figure className="paper-card-image">{translate(paper.image
-          ? <OptimizedImage src={paper.image} sizes="(max-width: 767px) 85vw, 330px" alt={translate(`${summaries[paper.id]?.[0] || paper.title} research overview`)} />
+          ? <OptimizedImage src={paper.image} sizes="(max-width: 740px) 90vw, (max-width: 1160px) 44vw, (max-width: 1866px) 30vw, 530px" alt={translate(`${summaries[paper.id]?.[0] || paper.title} research overview`)} />
           : <div className="paper-text-cover" aria-label={translate("Publication reference")}><span>{translate(paper.venue)}</span><strong>{translate(paper.year)}</strong><span>{translate("HumanPlus Research")}</span></div>)}</figure>
         <button className="paper-card-open" onClick={() => setSelectedPaper(paper)} aria-label={translate(`Read more about ${summaries[paper.id]?.[0] || paper.title}`)} aria-haspopup="dialog"><span className="paper-round-button" title={translate("Read more")}><Plus size={23} strokeWidth={3} aria-hidden="true" /></span></button>
       </article>)}

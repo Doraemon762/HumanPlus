@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HumanPlus Studio 下载</title>
+  <script>
+    // Preserve old bookmarks and keep the original links available without JS.
+    const studio = new URL('../', location.href)
+    studio.search = location.search
+    studio.hash = '/studio'
+    location.replace(studio)
+  </script>
   <style>
     body { margin: 0; color: #15171a; background: #fff; font: 1rem/1.6 system-ui, sans-serif; }
     main { max-width: 45rem; margin: 0 auto; padding: clamp(1.25rem, 6vw, 4rem); }
@@ -19,7 +26,7 @@
   <main>
     <a href="/">返回 HumanPlus 官网</a>
     <h1>HumanPlus Studio 下载</h1>
-    <a class="download" href="https://dl.humanplusai.cn/releases/0.1.0.1153/HumanPlusStudio-0.1.0.1153-f5b33dd-setup.exe">下载 0.1.0.1153 · Windows x64</a>
+    <a class="download" href="https://dl.humanplusai.cn/releases/0.1.0.1153/HumanPlusStudio-0.1.0.1153-f5b33dd-setup.exe">下载 0.1.0.1153（Windows x64）</a>
     <dl>
       <dt>发布日期</dt><dd><time datetime="2026-12-10">2026-12-10</time></dd>
       <dt>文件大小</dt><dd>285,106,494 字节</dd>
@@ -37,7 +44,7 @@
     </ul>
     <p>演员身体比例支持骨骼配置 XML 导入、应用和导出。模拟构建支持 JSON 镜头配置与单镜头拍摄。</p>
     <h2>回滚版本</h2>
-    <p><a href="https://dl.humanplusai.cn/releases/0.1.0.1146/HumanPlusStudio-0.1.0.1146-e0299d9-setup.exe">下载 0.1.0.1146 · Windows x64</a></p>
+    <p><a href="https://dl.humanplusai.cn/releases/0.1.0.1146/HumanPlusStudio-0.1.0.1146-e0299d9-setup.exe">下载 0.1.0.1146（Windows x64）</a></p>
     <p><a href="https://beian.miit.gov.cn/">沪ICP备2026066700号-1</a></p>
   </main>
 </body>

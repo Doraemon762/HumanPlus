@@ -23,7 +23,7 @@
 .contact-help-grid h3 { width:auto;font-size:17px;margin:10px 0; }
 .contact-help-grid p { font-size:14px;line-height:1.6; }
 @media(max-width:767px) { .contact-help-grid { gap:22px; }.contact-inquiry-layout { grid-template-columns:1fr;gap:52px; }.contact-inquiry-section { padding:64px 24px; }.contact-editorial #contact-hero { min-height:580px; } }
-.careers-editorial { background: #f5f6f8; color: #202124; }
+.careers-editorial { color: #202124; }
 .careers-editorial-inner { max-width: 720px; display: block; text-align: center; }
 .careers-kicker { grid-column: 1/-1; font-size: 12px; font-weight: 600; letter-spacing: .14em; margin-bottom: 40px; display: flex; align-items: center; gap: 12px; }
 .careers-kicker::before { content: ''; width: 6px; height: 6px; background: #80a7da; border-radius: 50%; }
@@ -31,7 +31,6 @@
 .careers-editorial-inner > div { margin: 32px auto 0; padding-top: 0; }
 .careers-editorial-inner p { font-size: 17px; line-height: 1.8; color: #65666a; }
 .careers-editorial-inner .careers-kicker { font-size: 12px; }
-.careers-editorial-inner > button { min-width: 19.5rem; margin-top: 48px; font-size: 16px; padding: 16px 32px; }
 @media(max-width:767px) { .careers-editorial-inner { grid-template-columns: 1fr; max-width: 560px; }.careers-editorial h1 { grid-row: auto; }.careers-editorial-inner > div,.careers-editorial-inner > button { grid-column: 1; }.careers-editorial-inner > div { margin-top: 30px; }.careers-kicker { margin-bottom: 24px; } }
 
 /* The form owns the full content width after removing the guidance column. */

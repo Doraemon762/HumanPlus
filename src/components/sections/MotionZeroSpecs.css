@@ -1,207 +1,156 @@
-/* Motion-0 · Specification
-   A quiet, premium hardware spec sheet: white stage, fine hairline rules,
-   deep-grey keys + pure-black values. No cards, no shadows, no radius —
-   just editorial spacing. Hover is barely-there: a faint grey wash and a
-   slow fade of the rule. */
+.weave-page .mzs-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: min(var(--wv-stage), 54vw);
+  margin-inline: var(--wv-padding);
+  padding-block: clamp(48px, min(5.5vw, 9svh), 112px);
+  scroll-margin-top: calc(var(--wv-nav) - 5rem);
+}
 
-.mzs-section {
-  background: #ffffff;
-  color: #000000;
-  min-height: 100vh;
-  min-height: 100dvh;
+.mzs-header {
   display: flex;
   align-items: center;
-  padding: clamp(76px, 12vw, 144px) 0;
-  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  margin-bottom: clamp(28px, 3.5vw, 64px);
 }
-
-/* The table is the hero of this module: it owns ~80% of the page width and
-   leaves a clean 10% gutter either side. `max-width: none` is required — the
-   previous 880px cap was what made it read as a narrow column. */
-.mzs-inner {
-  width: 80%;
-  max-width: none;
-  margin: 0 auto;
-  padding: 0;
-}
-
-.mzs-title {
-  margin: 0 0 clamp(22px, 3vw, 40px);
-  color: #000000;
-  font-weight: 600;
-  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
-  line-height: 1.1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.mzs-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.42fr) minmax(280px, 0.78fr);
-  gap: clamp(40px, 6vw, 96px);
-  align-items: center;
-}
-
-.mzs-table {
-  min-width: 0;
-  border-top: 1px solid #ededed;
-}
-
-.mzs-visual {
-  display: grid;
-  min-width: 0;
+.weave-page .mzs-browser .mzs-header h2 {
   margin: 0;
-  place-items: center;
+  font-size: clamp(32px, 3.65vw, 72px);
+}
+.mzs-tabs {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 100px;
+  background: var(--wv-grey);
+}
+.mzs-tabs button {
+  flex: 1 0 auto;
+  padding: 0 clamp(12px, 1.2vw, 24px);
+  min-height: 40px;
+  white-space: nowrap;
+  border-radius: inherit;
+  color: var(--wv-text);
+  font-size: clamp(13px, 1vw, 17px);
+  font-weight: 520;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  touch-action: manipulation;
+}
+.mzs-tabs button[aria-selected="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #13151914, 0 1px 1px #13151908;
+  color: var(--wv-ink);
+}
+.mzs-short { display: none; }
+@media (hover: hover) {
+  .mzs-tabs button:hover { color: var(--wv-ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mzs-tabs button { transition: color .2s, background-color .2s, box-shadow .2s; }
 }
 
-.mzs-visual img {
-  display: block;
-  width: 100%;
-  max-width: 440px;
-  max-height: min(64vh, 650px);
-  object-fit: contain;
-}
-
-/* 35 / 65 sits inside the requested 32–35 / 65–68 range; the gap was trimmed
-   from 44px to 32px so the wider table gives its extra room to the DETAILS
-   column rather than to empty gutter. */
-.mzs-rowhead,
-.mzs-row {
+/* Reserve the tallest group so switching near the footer keeps the tabs still. */
+.mzs-panels { display: grid; }
+.mzs-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
   display: grid;
-  grid-template-columns: 35% 65%;
-  gap: clamp(16px, 2.4vw, 32px);
-  align-items: start;
+  grid-template-columns: 43% minmax(0, 1fr);
+  column-gap: 5vw;
+  min-height: clamp(350px, min(29vw, 56svh), 570px);
 }
-
-.mzs-rowhead {
-  padding: clamp(10px, 1vw, 14px) 0;
-  border-bottom: 1px solid #ededed;
+.mzs-panel[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+.mzs-panel:focus-visible { outline: 2px solid #0055ed; outline-offset: 6px; }
+.mzs-photo {
+  position: relative;
+  isolation: isolate;
+  background: #f3f5f7;
+  border-radius: clamp(14px, 1.4vw, 24px);
+  overflow: hidden;
 }
-
-.mzs-rowhead span {
-  color: #8a8a8a;
-  /* 14px — inside the requested 14–16px header range (was 11px). */
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.mzs-photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
 }
-
-/* Row height pulled in (28px → 18px) now that the table is wider, so the
-   block stays composed instead of airy — but never cramped. */
-.mzs-row {
-  padding: clamp(12px, 1.3vw, 18px) 0;
-  border-bottom: 1px solid #ededed;
-  transition: background-color 260ms ease;
+.mzs-photo-set img {
+  padding: 6%;
+  object-fit: contain;
+  filter: drop-shadow(4px 12px 9px #16223818);
 }
-
-.mzs-row:hover {
-  background-color: #f6f6f6;
+.mzs-photo-imu img { object-position: 65% center; }
+.mzs-photo-receiver img, .mzs-photo-battery img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
-
-/* The rule itself slowly fades on hover for a calmer reading rhythm. */
-.mzs-row:hover {
-  border-bottom-color: #f1f1f1;
+.mzs-photo-receiver img { padding: 13%; }
+.mzs-photo-battery img {
+  height: 83%;
+  margin: auto;
+  /* Match the receiver's black point and blend the near-white photo edges. */
+  filter: contrast(.96) brightness(1.045);
 }
-
-/* Key + value both land at 14–16px on desktop (were ~18.4px): smaller and
-   finer, still comfortable to read. Weights are unchanged — only the value
-   carries emphasis, so there is no bold-on-bold stacking. */
-.mzs-key,
-.mzs-val {
-  font-size: clamp(0.875rem, 1.05vw, 0.9375rem);
-  line-height: 1.5;
-  transition: color 260ms ease, filter 260ms ease;
+@media (prefers-reduced-motion: no-preference) {
+  .mzs-panel[aria-hidden="false"] .mzs-photo img { animation: mzs-reveal .24s ease-out; }
 }
-
-.mzs-key {
-  color: #3a3a3a;
-  font-weight: 500;
+@keyframes mzs-reveal { from { opacity: .4; } }
+.mzs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 1.7vw, 36px) clamp(20px, 2.4vw, 48px);
 }
-
-.mzs-row:hover .mzs-key {
-  color: #111111;
+.mzs-grid > div {
+  border-top: var(--wv-rule);
+  padding-top: clamp(14px, 1.25vw, 24px);
 }
-
-.mzs-val {
-  color: #000000;
-  font-weight: 700;
+.mzs-grid[data-count="5"] > div:first-child,
+.mzs-grid[data-count="7"] > div:last-child { grid-column: 1 / -1; }
+.mzs-grid dt {
+  color: var(--wv-text);
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1.4;
 }
-
-/* Pure black cannot brighten, so the "brightness" cue lives on the key;
-   the value stays anchored and only its neighbour rule relaxes. */
-.mzs-row:hover .mzs-val {
-  filter: brightness(1);
+.mzs-grid dd {
+  margin-top: 8px;
+  font-size: clamp(17px, 1.55vw, 32px);
+  font-weight: 540;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
 }
+.mzs-grid:lang(zh) dd { letter-spacing: -.015em; }
 
-/* Tablet: give the table most of the width (90%) — the desktop 80% reads too
-   narrow once the viewport shrinks. Two columns kept, a touch wider keys. */
-@media (max-width: 1024px) {
-  .mzs-inner {
-    width: 90%;
-  }
-  .mzs-rowhead,
-  .mzs-row {
-    grid-template-columns: 38% 62%;
-    gap: clamp(14px, 2.4vw, 24px);
-  }
-
-  .mzs-content {
-    grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.75fr);
-    gap: clamp(24px, 4vw, 48px);
-  }
+@media (max-width: 900px) {
+  .mzs-header { gap: 20px; }
+  .mzs-tabs { width: 100%; }
+  .mzs-tabs button { padding-inline: 6px; }
+  .mzs-panel { grid-template-columns: 37% minmax(0, 1fr); column-gap: 4vw; }
 }
-
-@media (max-width: 767px) {
-  .mzs-content {
-    grid-template-columns: 1fr;
-  }
-
-  .mzs-visual {
-    order: -1;
-  }
-
-  .mzs-visual img {
-    width: min(82vw, 420px);
-    max-height: 52vh;
-  }
+@media (max-width: 719px), (max-width: 900px) and (orientation: portrait) {
+  .weave-page .mzs-browser { min-height: min(var(--wv-stage), max(840px, 125vw)); }
+  .mzs-panel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; row-gap: 24px; }
+  .mzs-photo { height: clamp(150px, 49vw, 350px); }
+  .mzs-photo-receiver img { padding: 6%; }
+  .mzs-photo-battery img { height: 91%; }
 }
-
-/* Phone: near-full width (94%), smaller type, long text wraps normally. */
-@media (max-width: 640px) {
-  .mzs-inner {
-    width: 94%;
-  }
-
-  .mzs-rowhead,
-  .mzs-row {
-    grid-template-columns: 42% 58%;
-    gap: clamp(12px, 3vw, 20px);
-  }
-
-  .mzs-key,
-  .mzs-val {
-    font-size: clamp(0.8125rem, 3.4vw, 0.9375rem);
-    line-height: 1.5;
-    /* Long values wrap inside their own column instead of forcing the grid
-       wider — this is what guarantees no horizontal overflow. */
-    overflow-wrap: anywhere;
-  }
-
-  .mzs-rowhead span {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-  }
+@media (max-width: 719px) {
+  .weave-page .mzs-browser:lang(en) .mzs-header h2 { font-size: min(8.2vw, 32px); }
+  .mzs-full { display: none; }
+  .mzs-short { display: inline; }
+  .mzs-tabs button { min-width: 44px; min-height: 44px; padding-inline: 4px; }
+  .mzs-grid { gap: 16px; }
+  .mzs-grid dt { font-size: 13px; }
+  .mzs-grid dd { margin-top: 5px; font-size: clamp(16px, 4.2vw, 20px); text-wrap: balance; }
 }
-
-/* Clear title hierarchy and a consistent Chinese/Latin specification face. */
-.mzs-title { font-size:clamp(24px,2.3vw,32px); line-height:1.35; letter-spacing:-.025em; text-transform:none; }
-.mzs-rowhead,.mzs-row { grid-template-columns:minmax(0, .85fr) minmax(0, 1.35fr); }
-.mzs-rowhead span { font-weight:400; letter-spacing:0; text-transform:none; }
-.mzs-key { font-weight:400; color:#63666b; }
-.mzs-val { font-weight:500; color:#33363a; }
-html:lang(zh-CN) .mzs-section :is(h2,span) { font-family:'Source Han Sans SC',Inter,sans-serif !important; }
-html:lang(zh-CN) .mzs-rowhead span { font-size:14px; }
-html:lang(zh-CN) :is(.mzs-key,.mzs-val) { font-size:clamp(14px,1.1vw,16px); line-height:1.8; }
-html:lang(zh-CN) .weave-number small { font-family:'Source Han Sans SC',Inter,sans-serif !important; font-weight:500; font-size:.3em; }
-@media(max-width:640px) { .mzs-rowhead,.mzs-row { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); } }
+@media (max-width: 359px) {
+  .mzs-tabs button { font-size: 12px; }
+  .mzs-grid { gap: 16px 12px; }
+  .mzs-grid dd { font-size: 15px; }
+}

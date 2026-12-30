@@ -21,7 +21,7 @@ const ITEMS = [
     id: 'values',
     letter: 'V',
     name: 'Values',
-    statement: 'Exploration · Innovation · Openness · Pragmatism',
+    statement: 'Exploration, innovation, openness and pragmatism',
   },
 ]
 

@@ -1,0 +1,71 @@
+.hp-paper-contact {
+  position: relative;
+  height: clamp(410px, 100svh - 72px, 1080px);
+  overflow: hidden;
+  background: var(--hp-paper, #f5f5f5);
+}
+.hp-paper-contact canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hp-paper-contact img {
+  position: absolute;
+  bottom: 66%;
+  left: 50%;
+  /* Align the ink within the transparent margins of the packaging wordmark. */
+  transform: translate(-51.3%, 22%);
+  width: min(69vw, 106svh, 1148px);
+  height: auto;
+  filter: brightness(0);
+  pointer-events: none;
+  opacity: .93;
+}
+.hp-paper-contact .hp-contact {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 23px;
+  border: 1px solid #191b20;
+  border-radius: 32px;
+  font-weight: 500;
+  background: var(--hp-paper, #f5f5f5);
+  white-space: nowrap;
+  transition: color 180ms, background 180ms;
+}
+.hp-paper-contact .hp-contact:is(:hover,:focus-visible) {
+  color: white;
+  background: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hp-paper-contact:not(:focus-within) canvas[data-phase="mark"] ~ :is(img, a) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hp-paper-contact:not(:focus-within) canvas[data-phase="fall"] ~ :is(img, a) {
+    animation: hp-type-reveal .42s .26s both;
+  }
+  .hp-paper-contact:not(:focus-within) canvas[data-phase="fall"] ~ a {
+    animation-delay: .4s;
+  }
+}
+@keyframes hp-type-reveal {
+  from { opacity: 0; translate: 0 9px; }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 760px) {
+  .hp-paper-contact { height: min(72svh, 680px); }
+  .hp-paper-contact img {width: min(89vw, 108svh)}
+  .hp-paper-contact .hp-contact {font-size: 14px; min-height: 44px; padding: 0 18px}
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .hp-paper-contact { height: calc(100svh - 52px); }
+  .hp-paper-contact img { width: min(72vw, 92svh); bottom: 71%; }
+  .hp-paper-contact .hp-contact { min-height: 40px; }
+}

@@ -220,7 +220,7 @@ export default function MotionZeroStory() {
               <p className="max-w-xl text-lg leading-[1.8] text-white/70 md:text-xl">
                 Weave is worn where life actually happens — kitchens, laundries, workshops. No lab, no stage, no T-pose. Just people doing what people do, captured as data.
               </p>
-              <p className="m0-kicker mt-10">Cooking · Cleaning · Reaching · Living</p>
+              <p className="m0-kicker mt-10">Cooking, cleaning and reaching in daily life</p>
             </Reveal>
 
             <Reveal delay={1} className="relative">

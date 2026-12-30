@@ -176,8 +176,8 @@
 
 @layer components {
   /* One interaction color across light, transparent and mobile navigation. */
-  .site-nav a:hover,
-  .site-nav button:hover {
+  .site-nav:not(.hp-bar) a:hover,
+  .site-nav:not(.hp-bar) button:hover {
     color: #5a9cfc !important;
   }
 
@@ -460,6 +460,8 @@
 /* Footer links underline without moving the text. */
 .footer-text-link { position: relative; display: inline-block; color: rgb(255 255 255 / 0.7); }
 .footer-text-link:hover, .footer-text-link:focus-visible { color: #fff; }
+footer a > .footer-text-link { color: inherit; }
+footer a:is(:hover, :focus-visible) > .footer-text-link::after { transform: scaleX(1); transform-origin: left; }
 .footer-text-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: #fff; transform: scaleX(0); transform-origin: left center; transition: transform 200ms ease; }
 .footer-text-link:hover::after, .footer-text-link:focus-visible::after { transform: scaleX(1); }
 html.site-smooth-motion { scroll-behavior: auto !important; scroll-snap-type: none !important; }
@@ -471,7 +473,7 @@ html.site-smooth-motion .reveal:not(.in) { transform: translateY(28px); }
 /* Chinese web copy: lighter density, without changing English typography. */
 html:lang(zh-CN) :is(.weave-screen h2,.glove-heading h2) { font-size:clamp(28px,3.6vw,56px); line-height:1.35; letter-spacing:-.025em; }
 html:lang(zh-CN) .pulse-hero .pulse-lead { font-size:clamp(24px,2.7vw,42px); line-height:1.4; letter-spacing:-.02em; }
-html:lang(zh-CN) .capture-performance-words { font-size:clamp(38px,5.4vw,78px); line-height:1.4; letter-spacing:-.025em; }
+html:lang(zh-CN) .capture-performance-words { font-size:clamp(34px,4.5vw,66px); line-height:1.32; letter-spacing:-.025em; }
 html:lang(zh-CN) .capture-performance-copy h2 { font-size:clamp(26px,3.1vw,46px); line-height:1.35; }
 html:lang(zh-CN) :is(.weave-screen p,.pulse-sub,.pulse-feature p,.glove-intro,.capture-performance-copy p) { font-size:clamp(14px,1.25vw,18px); line-height:1.95; }
 html:lang(zh-CN) :is(.weave-capabilities-grid p,.pulse-data-grid p,.glove-capabilities-grid p,.glove-accuracy-grid p) { font-size:14px; line-height:1.95; }
@@ -537,6 +539,34 @@ html:lang(zh-CN) :is(.weave-launch h2,.pulse-hero .pulse-lead,.glove-heading h2)
 html:lang(zh-CN) :is(.weave-launch a,.pulse-contact,.glove-order) {
   font-family:'Source Han Sans SC',Inter,sans-serif !important;
   font-weight:600 !important;
+}
+
+/* Keep product names and copy on the same desktop grid. */
+@media (min-width: 1024px) {
+  html :is(.weave-launch, .pulse-hero, .glove-heading) {
+    padding-inline: max(9vw, (100vw - 1560px) / 2);
+  }
+  html :is(.weave-launch, .pulse-hero, .glove-heading) h1 {
+    font-size: clamp(68px, 8.7vw, 150px);
+    line-height: 1;
+    margin: 0 0 24px;
+    --product-name-spacing: -.014em;
+  }
+}
+
+@media (max-width: 1023px) {
+  html :is(.weave-page .weave-launch, .pulse-page .pulse-hero, .glove-page .glove-heading) {
+    padding: clamp(32px, 5svh, 56px) 7vw;
+    grid-template-rows: auto minmax(min-content, 1fr);
+    gap: 4svh;
+  }
+  html :is(.weave-launch, .pulse-hero, .glove-heading) h1 {
+    font-size: clamp(54px, 14vw, 84px);
+    line-height: 1;
+    margin: 0 0 16px;
+    --product-name-spacing: -.014em;
+  }
+  html .pulse-hero .pulse-lead { margin-top: 0; text-wrap: pretty; }
 }
 
 /* All four product hero subtitles share one responsive type scale. */

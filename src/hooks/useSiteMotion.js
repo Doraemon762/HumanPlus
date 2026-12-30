@@ -4,6 +4,8 @@ import Lenis from 'lenis'
 export default function useSiteMotion(path) {
   path = ({ '/hardware/weave': '/hardware/motion-0', '/hardware/link': '/hardware/motion-strap' })[path] || path
   useEffect(() => {
+    // Keep native scrolling for interactive stories and in-page research links.
+    if (['/', '/hardware', '/products', '/hardware/motion-0', '/products/weave', '/dataset', '/studio', '/about', '/research'].includes(path)) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     let scroll
     let entryTimer = 0
@@ -60,17 +62,10 @@ export default function useSiteMotion(path) {
         if (resources) stops.push(topOf(resources) - header)
         return stops.map((value) => Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, value)))
       }
-      return [...document.querySelectorAll('.research-editorial-paper')].map((paper) => {
-        const media = paper.querySelector('.research-editorial-media img, .research-editorial-media video')
-        const copy = paper.querySelector('.research-editorial-copy')
-        const top = (media || paper).getBoundingClientRect().top + window.scrollY
-        const bottom = (copy || media || paper).getBoundingClientRect().bottom + window.scrollY
-        const space = Math.max(24, (innerHeight - header - (bottom - top)) / 2)
-        return Math.max(0, top - header - space)
-      })
+      return []
     }
     const finishEntry = () => {
-      if (!['/', '/research', '/dataset', '/hardware/motion-strap', '/hardware/motion-0', '/hardware/cap', '/hardware/glove'].includes(path) || !scroll || aligningEntry || !direction || innerWidth < 768) return
+      if (!['/', '/dataset', '/hardware/motion-strap', '/hardware/motion-0', '/hardware/cap', '/hardware/glove'].includes(path) || !scroll || aligningEntry || !direction || innerWidth < 768) return
       const position = scroll.targetScroll
       // Home panels settle to the nearest boundary, including a small overshoot.
       // Direction-only settling could skip the screen the user just reached.
@@ -86,7 +81,7 @@ export default function useSiteMotion(path) {
       aligningEntry = false
     }
     const gentleResistance = (input) => {
-      if (!['/', '/research', '/dataset', '/hardware/motion-strap', '/hardware/motion-0', '/hardware/cap', '/hardware/glove'].includes(path) || !scroll || innerWidth < 768 || input.event.type !== 'wheel' || input.event.ctrlKey || !input.deltaY || Math.abs(input.deltaX) > Math.abs(input.deltaY)) return true
+      if (!['/', '/dataset', '/hardware/motion-strap', '/hardware/motion-0', '/hardware/cap', '/hardware/glove'].includes(path) || !scroll || innerWidth < 768 || input.event.type !== 'wheel' || input.event.ctrlKey || !input.deltaY || Math.abs(input.deltaX) > Math.abs(input.deltaY)) return true
       onInput()
       direction = Math.sign(input.deltaY)
       const stops = getStops()

@@ -1,4 +1,5 @@
 import {translate, useSiteLanguage} from '../i18n'
+import { ArrowDown } from 'lucide-react'
 import Reveal from '../components/ui/Reveal'
 import ContactForm from '../components/contact/ContactForm'
 import DigitLogo from '../components/contact/DigitLogo'
@@ -14,24 +15,22 @@ const CONTACT_IDS = ['contact-hero', 'contact-form']
    scroll-padding-top keeps it clear of the 64px navbar. */
 function scrollToForm() {
   const el = document.getElementById('contact-form')
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
 }
 
 /* Local scroll CTA — mirrors CtaLink's pill geometry but fires an
    in-page scroll instead of a route change. Kept here (not in the
    shared ui/ set) so only Contact is touched. */
-function ScrollButton({ arrow = '→', children, className = '' }) {
+function ScrollButton({ children, className = '' }) {
   useSiteLanguage()
   return (
     <button
       type="button"
       onClick={scrollToForm}
-      className={`group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brandDeep focus-visible:ring-1 focus-visible:ring-brandLine ${className}`}
+      className={`contact-scroll inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brandDeep focus-visible:ring-1 focus-visible:ring-brandLine ${className}`}
     >
       {translate(children)}
-      <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-[3px]">
-        {translate(arrow)}
-      </span>
+      <ArrowDown size={16} strokeWidth={2.2} aria-hidden="true" />
     </button>
   )
 }
@@ -60,7 +59,7 @@ export default function ContactPage() {
             <p className="text-[clamp(1.05rem,1.6vw,1.35rem)] leading-relaxed text-ink/70">{translate("Whether you're exploring our products, building a data collection project, or looking for a research collaboration, we'd love to hear from you.")}</p>
           </Reveal>
           <Reveal delay={3} className="mt-10">
-            <ScrollButton arrow="↓">{translate("Get in Touch")}</ScrollButton>
+            <ScrollButton>{translate("Get in Touch")}</ScrollButton>
           </Reveal>
         </div>
       </section>
