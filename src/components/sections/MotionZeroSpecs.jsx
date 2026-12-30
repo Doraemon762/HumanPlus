@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSiteLanguage } from '../../i18n'
 import { products } from '../../data/studioProducts'
+import { studioExports, weave } from '../../data/weave'
 import './MotionZeroSpecs.css'
 
 const suit = products.find(product => product.id === 'weave')
@@ -8,42 +9,44 @@ const suit = products.find(product => product.id === 'weave')
 // Keep measurements shared. Only labels and units that need localization vary.
 const groups = [
   ['Key specifications', '核心参数', [
-    ['Sensors', '传感器', '10 × 9-axis MEMS IMUs', '10 个九轴 MEMS 惯性传感器'],
-    ['Output rate', '数据输出频率', '60 Hz'],
-    ['Dynamic accuracy', '动态精度', '2.0°'],
-    ['Export formats', '导出格式', 'BVH / FBX / CSV'],
-    ['Wireless range', '无线距离', '10 m'],
-    ['Battery life per charge', '单次充电续航', '8–10 h', '8–10 小时'],
+    ['Sensors', '传感器', `${weave.sensors} × 9-axis MEMS IMUs`, `${weave.sensors} 个九轴 MEMS 惯性传感器`],
+    ['Max. output rate', '最高数据输出频率', `${weave.outputHz} Hz`],
+    ['Dynamic accuracy', '动态精度', weave.dynamic],
+    ['Studio file export', 'Studio 文件导出', studioExports],
+    ['Wireless range', '无线距离', weave.range],
+    ['Battery life per charge', '单次充电续航', `${weave.runtime} h`, `${weave.runtime} 小时`],
   ], { photo: 'set', src: suit.image, alt: suit.alt }],
   ['Sensors and tracking', '传感器与追踪', [
     ['Sensor model', '传感器型号', 'EMO086'],
     ['Sensor dimensions', '传感器尺寸', '13 × 22 × 7.5 mm'],
-    ['Internal sampling rate', '内部采样频率', 'Up to 400 Hz', '最高 400 Hz'],
-    ['Static accuracy', '静态精度', '3.5°'],
+    ['Max. internal sampling rate', '最高内部采样频率', `${weave.samplingHz} Hz`],
+    ['Static accuracy', '静态精度', weave.static],
     ['Accelerometer range', '加速度计量程', '±8 g'],
     ['Gyroscope range', '陀螺仪量程', '±2,000°/s'],
     ['Finger tracking', '手指追踪', 'Not supported', '不支持'],
   ], { photo: 'imu', alt: ['Inertial sensor inside the garment', '衣内惯性传感器特写'] }],
   ['Connectivity', '通信与连接', [
-    ['Connection', '通信方式', 'Dedicated 2.4 GHz wireless / wired', '专用 2.4 GHz 无线 / 有线'],
+    ['Connection', '通信方式', `${weave.wireless} / USB-C (wired)`, `${weave.wireless} 无线 / USB-C 有线`],
     ['Wireless band', '无线频段', '2400–2483 MHz'],
     ['Latency', '传输延迟', '20 ms wired / 30 ms wireless', '有线 20 ms / 无线 30 ms'],
-    ['Receiver / cable', '接收器与线缆', 'Dedicated transceiver / USB-C cable', '专用收发器 / USB-C 数据线'],
-    ['PC interface', '电脑接口', 'USB (wireless) / USB-C (wired)', '无线 USB / 有线 USB-C'],
+    ['Wireless receiver', '无线接收器', 'Dedicated USB receiver', '专用 USB 接收器'],
+    ['Wired connection', '有线连接', 'Separate USB-C cables for jacket and pants', '上衣和长裤分别通过 USB-C 连接电脑'],
+    ['Studio broadcast rate', 'Studio 姿态广播帧率', '1–120 fps (default 60)', '1–120 帧/秒（默认 60）'],
   ], { photo: 'receiver', alt: ['WEAVE USB transceiver and antenna', 'WEAVE 专用 USB 收发器与天线'] }],
   ['Power', '电池与充电', [
-    ['Capacity', '电池容量', '1,500 mAh'],
+    ['Capacity per battery', '单块电池容量', weave.battery],
     ['Battery', '电池', 'Replaceable', '可更换'],
+    ['Batteries included', '标配电池', '4 (2 in use, 2 spare)', '4 块（2 用 2 备）'],
     ['Operating voltage', '工作电压', '3.8 V'],
     ['Charging port', '充电接口', 'USB-C'],
     ['Battery dimensions', '电池尺寸', '48 × 32 × 14 mm'],
   ], { photo: 'battery', src: 'images/motion-0/weave-spec-battery-studio.webp', alt: ['Replaceable WEAVE battery and power indicator', 'WEAVE 可更换电池与电量指示灯'] }],
   ['Fabric and care', '面料与保养', [
-    ['Main fabric', '主面料', 'Double-layer nylon mini-jacquard hiking fabric with a fine double-line check', '双层小提花尼龙双线小方格登山布'],
-    ['Composition', '成分', '90% nylon, 10% spandex', '90% 锦纶、10% 氨纶'],
-    ['Fabric weight', '面料克重', '140 g/m²'],
-    ['Finish', '表面处理', 'Water-repellent finish', '防泼水处理'],
-    ['Care', '保养', 'Do not wash', '不可水洗'],
+    ['Composition', '面料成分', ...weave.fabric],
+    ['Fit', '版型', 'Relaxed fit with 9 adjustable straps', '宽松版型，9 处绑带可调'],
+    ['Height range', '适用身高', '155–185 cm'],
+    ['Weight range', '适用体重', '45–75 kg'],
+    ['Care', '保养', ...weave.care],
   ], { photo: 'fabric', alt: ['The weave of the fabric seen against the light', '逆光下的面料纹理与缝线'] }],
 ]
 

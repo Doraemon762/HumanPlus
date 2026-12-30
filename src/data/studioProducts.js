@@ -1,3 +1,5 @@
+import { studioExports, weave } from './weave'
+
 export const products = [
   {
     id: 'weave',
@@ -5,14 +7,14 @@ export const products = [
     alt: ['Black WEAVE jacket and pants', '黑色 WEAVE 动捕上衣和长裤'],
     category: ['Motion capture suit', '全身动捕服'],
     description: [
-      'Ten sensors built into the jacket and pants capture full-body motion at 60 Hz',
-      '上衣和长裤内置 10 个惯性传感器，以 60 Hz 记录全身动作',
+      `${weave.sensors} sensors in the jacket and pants deliver full-body motion data at up to ${weave.outputHz} Hz`,
+      `上衣和长裤内置 ${weave.sensors} 个惯性传感器，全身动作数据输出频率最高 ${weave.outputHz} Hz`,
     ],
     specs: [
       ['Full-body motion', '全身动作'],
-      ['10 IMUs', '10 个 IMU'],
-      ['60 Hz', '60 Hz'],
-      ['BVH, FBX or CSV via Studio', '通过 Studio 导出 BVH、FBX 或 CSV'],
+      [`${weave.sensors} IMUs`, `${weave.sensors} 个 IMU`],
+      [`Up to ${weave.outputHz} Hz`, `最高 ${weave.outputHz} Hz`],
+      [`${studioExports} export in Studio`, `通过 Studio 导出 ${studioExports}`],
     ],
   },
   {

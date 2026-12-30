@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChevronDown, Download } from 'lucide-react'
 import { useSiteLanguage } from '../i18n'
+import { studioExports } from '../data/weave'
 import './StudioPage.css'
 
 const release = {
@@ -88,7 +89,7 @@ export default function StudioPage() {
     <section className="studio-cover" aria-labelledby="studio-title">
       <div className="studio-intro">
         <h1 id="studio-title">HumanPlus<br />Studio</h1>
-        <p>{t('Calibrate devices, record and replay 3D motion, and export BVH, FBX or CSV files', '设备标定、动作录制与三维回放，支持导出 BVH、FBX 和 CSV 文件')}</p>
+        <p>{t(`Calibrate devices, stream live poses, record and replay 3D motion, and export ${studioExports} files`, `支持设备标定、实时姿态广播、动作录制与三维回放，可导出 ${studioExports} 文件`)}</p>
         <div className="studio-links">
           <a className="studio-download" href={release.installer}>
             <Download size={18} aria-hidden="true"/>{t('Download for Windows', '下载 Windows 版')}
