@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, CornerUpLeft, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { useSiteLanguage } from '../../i18n'
-import { studioExports, weave } from '../../data/weave'
+import { studioMotion, studioRecording, weave } from '../../data/weave'
 import DeferredVideo from '../ui/DeferredVideo'
 import OptimizedImage from '../ui/OptimizedImage'
 import WeaveFilm from './WeaveFilm'
@@ -46,6 +46,7 @@ function Light({ t, film, setFilm, playPreviews }) {
       <dl id="m0-features" className="weave-facts" aria-label={t('Key specifications', '核心参数')}>
         <div><dt>{t('Inertial sensors', '惯性传感器')}</dt><dd>{weave.sensors}<span>{t('', ' 个')}</span></dd></div>
         <div><dt>{t('Max. output rate', '最高数据输出频率')}</dt><dd>{weave.outputHz}<span> Hz</span></dd></div>
+        <div><dt>{t('Static accuracy', '静态精度')}</dt><dd>{weave.static}</dd></div>
         <div><dt>{t('Dynamic accuracy', '动态精度')}</dt><dd>{weave.dynamic}</dd></div>
       </dl>
     </section>
@@ -162,7 +163,7 @@ function FitStudy({ t }) {
     <section id="weave-fit" className="weave-fit" aria-labelledby="weave-fit-title">
       <div className="weave-copy">
         <h2 id="weave-fit-title">{t('Easy to put on', '更快，穿戴从简')}</h2>
-        <p>{t('30 seconds to put on, 10 seconds to calibrate', '30秒极速穿戴，10秒快速标定')}</p>
+        <p>{t('Put on WEAVE within 2 minutes. Most people take about 90 seconds.', '2 分钟以内穿好，通常约 1 分 30 秒。')}</p>
       </div>
       <div className="weave-views" id="weave-product-image" aria-live="polite">
         {views.map(([file, , alt], index) => (
@@ -184,7 +185,7 @@ function Studio({ t }) {
     [t('Connect', '连接设备'), t(`Use the dedicated USB receiver for ${weave.wireless}, or connect the jacket and pants separately via USB-C. Check that Studio detects both`, `无线模式使用专用 USB 接收器（${weave.wireless}），有线模式将上衣和长裤分别通过 USB-C 接入电脑。在 Studio 中确认两件设备均已识别`)],
     [t('Calibrate in 10 seconds', '10秒快速标定'), t('Hold a T-pose, then stand at attention with your hands against your thighs for the A-pose. Follow the prompts in Studio to walk six steps forward', '双臂平举呈 T 姿，再立正，双手贴在大腿外侧完成 A 姿。按 Studio 提示向前行走六步')],
     [t('Capture in sync', '同步采集'), t('Preview full-body motion in real time and record first-person video with CAP or hand movements with GLOVE', '实时预览全身动作，搭配 CAP 同步拍摄第一视角视频，或搭配 GLOVE 记录手部动作')],
-    [t('Stream and export', '实时广播与文件导出'), t(`Stream poses live to Unity or Maya, or export recorded motion as ${studioExports} files`, `将姿态实时广播到 Unity 或 Maya，也可将录制的动作导出为 ${studioExports} 文件`)],
+    [t('Stream and export', '实时广播与文件导出'), t(`Stream poses live to Unity or Maya. Export recordings as ${studioRecording} or motion data as ${studioMotion}.`, `将姿态实时广播到 Unity 或 Maya。录制文件可导出为 ${studioRecording}，动作数据可导出为 ${studioMotion}。`)],
   ]
   return (
     <section id="weave-studio" className="weave-studio" aria-labelledby="weave-studio-title">
@@ -251,7 +252,7 @@ export default function WeavePresentation() {
       <section id="m0-performance" className="weave-motion" aria-labelledby="weave-motion-title">
         <div className="weave-copy">
           <h2 id="weave-motion-title">{t('Capture the finer details', '更准，捕捉细微')}</h2>
-          <p>{t(`Nine adjustable straps keep sensors in place as you bend your knees and turn your torso. WEAVE tracks these movements with ${weave.dynamic} dynamic accuracy`, `9 处可调绑带减少衣物滑动，HumanPlus 自研动捕算法还原屈膝、转身等动作细节，动态精度达 ${weave.dynamic}`)}</p>
+          <p>{t(`Nine adjustable straps keep sensors in place as you bend your knees or turn. WEAVE delivers ${weave.static} static accuracy and ${weave.dynamic} dynamic accuracy.`, `9 处可调绑带减少屈膝、转身时的衣物滑动。静态精度 ${weave.static}，动态精度 ${weave.dynamic}。`)}</p>
         </div>
         <Photo name="lunge-studio" width={1254} height={1254} alt={t('A side lunge in WEAVE', '穿着 WEAVE 做侧弓步拉伸')} />
       </section>

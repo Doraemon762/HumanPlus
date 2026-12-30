@@ -5,24 +5,28 @@ import { studioExports, weave } from '../../data/weave'
 import './MotionZeroSpecs.css'
 
 const suit = products.find(product => product.id === 'weave')
+const accuracyRows = [
+  ['Static accuracy', '静态精度', weave.static],
+  ['Dynamic accuracy', '动态精度', weave.dynamic],
+]
 
 // Keep measurements shared. Only labels and units that need localization vary.
 const groups = [
   ['Key specifications', '核心参数', [
     ['Sensors', '传感器', `${weave.sensors} × 9-axis MEMS IMUs`, `${weave.sensors} 个九轴 MEMS 惯性传感器`],
     ['Max. output rate', '最高数据输出频率', `${weave.outputHz} Hz`],
-    ['Dynamic accuracy', '动态精度', weave.dynamic],
-    ['Studio file export', 'Studio 文件导出', studioExports],
+    ...accuracyRows,
     ['Wireless range', '无线距离', weave.range],
     ['Battery life per charge', '单次充电续航', `${weave.runtime} h`, `${weave.runtime} 小时`],
+    ['Studio file export', 'Studio 文件导出', studioExports],
   ], { photo: 'set', src: suit.image, alt: suit.alt }],
   ['Sensors and tracking', '传感器与追踪', [
     ['Sensor model', '传感器型号', 'EMO086'],
     ['Sensor dimensions', '传感器尺寸', '13 × 22 × 7.5 mm'],
-    ['Max. internal sampling rate', '最高内部采样频率', `${weave.samplingHz} Hz`],
-    ['Static accuracy', '静态精度', weave.static],
+    ...accuracyRows,
     ['Accelerometer range', '加速度计量程', '±8 g'],
     ['Gyroscope range', '陀螺仪量程', '±2,000°/s'],
+    ['Max. internal sampling rate', '最高内部采样频率', `${weave.samplingHz} Hz`],
     ['Finger tracking', '手指追踪', 'Not supported', '不支持'],
   ], { photo: 'imu', alt: ['Inertial sensor inside the garment', '衣内惯性传感器特写'] }],
   ['Connectivity', '通信与连接', [

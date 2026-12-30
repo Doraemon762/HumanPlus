@@ -39,9 +39,7 @@ function checkWeave(html,zh) {
   ['Sensors','传感器','10 × 9-axis MEMS IMUs','10 个九轴 MEMS 惯性传感器'],
   ['Max. output rate','最高数据输出频率','60 Hz'],
   ['Max. internal sampling rate','最高内部采样频率','400 Hz'],
-  ['Dynamic accuracy','动态精度','2.0°'],
-  ['Static accuracy','静态精度','3.5°'],
-  ['Studio file export','Studio 文件导出','BVH / FBX'],
+  ['Studio file export','Studio 文件导出','HPS (.hpmrec) / BVH / FBX / CSV'],
   ['Connection','通信方式','2.4 GHz BLE / USB-C (wired)','2.4 GHz BLE 无线 / USB-C 有线'],
   ['Wireless receiver','无线接收器','Dedicated USB receiver','专用 USB 接收器'],
   ['Wireless range','无线距离','10 m'],
@@ -54,11 +52,21 @@ function checkWeave(html,zh) {
   const label=zh?zhLabel:enLabel
   assert.equal(rows.get(label),zh?zhValue:enValue,'WEAVE '+label)
  }
- const intro=text(html.split('<section id="m0-specs"')[0]).join(' ')
+ const overview=html.split('<section id="m0-specs"')[0]
+ const panels=specs.split('<dl class="mzs-grid"').slice(1,3).map(part=>part.split('</dl>')[0])
+ assert.equal(panels.length,2)
+ for(const section of [overview,...panels]){
+  for(const [label,value] of [[zh?'静态精度':'Static accuracy','2.0°'],[zh?'动态精度':'Dynamic accuracy','3.5°']]){
+   assert(section.includes(`<dt>${label}</dt><dd>${value}</dd>`),`WEAVE: missing or reversed ${label}`)
+  }
+ }
+ const intro=text(overview).join(' ')
  for(const term of [
-  '60 Hz','2.0°','2.4 GHz BLE',zh?'专用 USB 接收器':'dedicated USB receiver','USB-C','BVH / FBX',
+  '60 Hz','2.4 GHz BLE',zh?'专用 USB 接收器':'dedicated USB receiver','USB-C','HPS (.hpmrec)','BVH / FBX / CSV',
+  zh?'静态精度 2.0°，动态精度 3.5°':'2.0° static accuracy and 3.5° dynamic accuracy',
   zh?'90% 锦纶，10% 氨纶':'90% nylon, 10% spandex',
-  zh?'30秒极速穿戴，10秒快速标定':'30 seconds to put on, 10 seconds to calibrate',
+  zh?'2 分钟以内穿好，通常约 1 分 30 秒':'within 2 minutes. Most people take about 90 seconds',
+  zh?'10秒快速标定':'Calibrate in 10 seconds',
  ]){
   assert(intro.includes(term),'Missing WEAVE overview detail: '+term)
  }
@@ -78,8 +86,8 @@ try{
   const zh=renderToStaticMarkup(React.createElement(Page,props))
   if(props.id==='weave' || name==='StudioPage') {
    for(const html of [en,zh]){
-    assert(html.includes('BVH / FBX'),name+' file formats')
-    assert.doesNotMatch(html,/CSV/i,name+' should list only current export formats')
+    assert(html.includes('HPS (.hpmrec)'),name+' recording export')
+    assert(html.includes('BVH / FBX / CSV'),name+' motion data export')
    }
    if(props.id==='weave'){
     checkWeave(en,false)

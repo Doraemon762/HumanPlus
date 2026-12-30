@@ -102,10 +102,9 @@
   background: var(--wv-ink);
   color: #fff;
 }
-/* Keep the three figures with the lightness story at every breakpoint. */
 .weave-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   grid-column: 1 / -1;
   margin: 0;
@@ -384,7 +383,7 @@
     object-fit: cover;
     object-position: top center;
   }
-  .weave-facts { margin-inline: -10px; }
+  .weave-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
   .weave-facts dt { font-size: clamp(11px, 3vw, 15px); }
   .weave-facts dd { font-size: clamp(30px, min(9vw, 8svh), 46px); }
   .weave-fabric-controls { bottom: 18px; gap: 0; }
