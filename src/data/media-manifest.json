@@ -1835,23 +1835,23 @@
       ]
     },
     "images/products/cap.png": {
-      "width": 1280,
-      "height": 853,
+      "width": 1536,
+      "height": 1024,
       "variants": [
         {
           "src": "media/images/products/cap.png.480.webp",
           "width": 480,
-          "bytes": 24548
+          "bytes": 20480
         },
         {
           "src": "media/images/products/cap.png.960.webp",
           "width": 960,
-          "bytes": 79022
+          "bytes": 78818
         },
         {
           "src": "media/images/products/cap.png.1280.webp",
           "width": 1280,
-          "bytes": 144454
+          "bytes": 161784
         }
       ]
     },
@@ -2140,23 +2140,23 @@
       ]
     },
     "images/products/glove-pro-updated.png": {
-      "width": 961,
-      "height": 1280,
+      "width": 1728,
+      "height": 2304,
       "variants": [
         {
           "src": "media/images/products/glove-pro-updated.png.480.webp",
           "width": 480,
-          "bytes": 42302
+          "bytes": 29484
         },
         {
           "src": "media/images/products/glove-pro-updated.png.960.webp",
           "width": 960,
-          "bytes": 151232
+          "bytes": 119008
         },
         {
           "src": "media/images/products/glove-pro-updated.png.961.webp",
           "width": 961,
-          "bytes": 158054
+          "bytes": 118422
         }
       ]
     }
